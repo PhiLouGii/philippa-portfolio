@@ -6,8 +6,8 @@ import {
   Code2,
   FileText,
   Mail,
-  Github,
-  Linkedin,
+  Code,
+  Globe,
   Monitor,
 } from 'lucide-react'
 
@@ -21,8 +21,8 @@ const shortcuts = [
   { label: 'Skills', icon: Folder },
   { label: 'My CV', icon: FileText },
   { label: 'Contact', icon: Mail },
-  { label: 'GitHub', icon: Github },
-  { label: 'Socials', icon: Linkedin },
+  { label: 'GitHub', icon: Code },
+  { label: 'Socials', icon: Globe },
 ]
 
 export default function Desktop() {

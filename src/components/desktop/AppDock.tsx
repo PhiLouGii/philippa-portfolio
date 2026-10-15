@@ -1,13 +1,13 @@
-
 import {
   Folder,
   UserRound,
   Code2,
   FileText,
   Mail,
-  Github,
-  Linkedin,
+  Code,
+  Globe,
 } from 'lucide-react'
+
 
 const dockApps = [
   { label: 'About Me', icon: UserRound },
@@ -15,8 +15,8 @@ const dockApps = [
   { label: 'Skills', icon: Folder },
   { label: 'My CV', icon: FileText },
   { label: 'Contact', icon: Mail },
-  { label: 'GitHub', icon: Github },
-  { label: 'LinkedIn', icon: Linkedin },
+  { label: 'GitHub', icon: Code },
+  { label: 'LinkedIn', icon: Globe },
 ]
 
 type AppDockProps = {

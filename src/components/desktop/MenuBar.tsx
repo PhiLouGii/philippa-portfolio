@@ -8,7 +8,7 @@ export default function MenuBar() {
         <span className="apple-mark" aria-label="Apple-inspired menu">
           ◈
         </span>
-        <strong className="menu-app-name">Finder</strong>
+        <strong className="menu-app-name">PHILIPPA.zip</strong>
         <nav className="menu-items" aria-label="Desktop menu">
           <span>File</span>
           <span>Edit</span>
