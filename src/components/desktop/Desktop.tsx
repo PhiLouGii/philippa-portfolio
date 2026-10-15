@@ -9,115 +9,387 @@ import {
   Code,
   Globe,
   Monitor,
+  ArrowDownRight,
+  ArrowUpRight,
+  GraduationCap,
+  Gamepad2,
+  Music2,
+  Layers3,
 } from 'lucide-react'
 
 import MenuBar from './MenuBar'
 import DesktopIcon from './DesktopIcon'
 import AppDock from './AppDock'
-import WindowManager from '../windows/WindowManager'
 
 const shortcuts = [
-  { label: 'About Me', icon: UserRound },
-  { label: 'Projects', icon: Code2 },
-  { label: 'Skills', icon: Folder },
-  { label: 'My CV', icon: FileText },
-  { label: 'Contact', icon: Mail },
-  { label: 'GitHub', icon: Code },
-  { label: 'Socials', icon: Globe },
+  { label: 'About Me', icon: UserRound, target: 'about' },
+  { label: 'Projects', icon: Code2, target: 'projects' },
+  { label: 'Skills', icon: Folder, target: 'skills' },
+  { label: 'My CV', icon: FileText, target: 'cv' },
+  { label: 'Contact', icon: Mail, target: 'contact' },
+  { label: 'GitHub', icon: Code, target: 'socials' },
+  { label: 'Socials', icon: Globe, target: 'socials' },
 ]
+
+function scrollToSection(target: string) {
+  document.getElementById(target)?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start',
+  })
+}
 
 export default function Desktop() {
   const [selectedIcon, setSelectedIcon] = useState('')
-  const [activeApp, setActiveApp] = useState('')
 
-  function openApp(app: string) {
-    setSelectedIcon(app)
-    setActiveApp(app)
-  }
-
-  function closeApp() {
-    setActiveApp('')
+  function openSection(label: string, target: string) {
+    setSelectedIcon(label)
+    scrollToSection(target)
   }
 
   return (
-    <main className="mac-desktop" onClick={() => undefined}>
+    <main className="mac-desktop">
       <MenuBar />
 
-      <section className="desktop-workspace">
-        <div className="desktop-heading">
-          <span className="desktop-eyebrow">PORTFOLIO OS · VERSION 1.0</span>
-          <h1>Welcome to my little corner of the internet.</h1>
-          <p>
-            Software engineer, creative thinker, and aspiring game developer.
-          </p>
-        </div>
+      <div className="portfolio-layout">
+        <aside className="desktop-sidebar">
+          <div className="sidebar-brand">
+            <div className="sidebar-brand-icon">
+              <Monitor size={20} />
+            </div>
+            <div>
+              <strong>Portfolio HD</strong>
+              <span>Personal computer</span>
+            </div>
+          </div>
 
-        <div className="desktop-shortcuts" aria-label="Desktop shortcuts">
-          {shortcuts.map(({ label, icon }) => (
-            <DesktopIcon
+          <div className="sidebar-divider" />
+
+          <p className="sidebar-label">FAVOURITES</p>
+
+          {shortcuts.map(({ label, icon: Icon, target }) => (
+            <button
+              type="button"
               key={label}
-              label={label}
-              icon={icon}
-              selected={selectedIcon === label}
-              onClick={() => setSelectedIcon(label)}
-              onDoubleClick={() => openApp(label)}
-            />
+              className={`sidebar-link ${selectedIcon === label ? 'sidebar-link-active' : ''}`}
+              onClick={() => openSection(label, target)}
+            >
+              <Icon size={17} strokeWidth={1.7} />
+              <span>{label}</span>
+              <ArrowUpRight size={13} className="sidebar-link-arrow" />
+            </button>
           ))}
-        </div>
 
-        {!activeApp && (
-          <section className="welcome-window" aria-label="Welcome window">
-            <div className="window-titlebar">
-              <div className="window-controls" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-              <span className="window-title">Welcome.txt</span>
-              <span className="window-title-spacer" />
+          <div className="sidebar-bottom">
+            <span className="sidebar-status-dot" />
+            <span>All systems ready</span>
+          </div>
+        </aside>
+
+        <div className="portfolio-main">
+          <section className="desktop-hero" id="home">
+            <div className="hero-copy">
+              <span className="desktop-eyebrow">
+                PERSONAL DESKTOP · PORTFOLIO 01
+              </span>
+
+              <h1>
+                Hello, world.
+                <br />
+                <span>I'm a builder of things.</span>
+              </h1>
+
+              <p>
+                Software engineer, creative thinker, and aspiring game
+                developer. Welcome to my corner of the internet.
+              </p>
+
+              <button
+                type="button"
+                className="hero-link"
+                onClick={() => openSection('Projects', 'projects')}
+              >
+                Explore my work <ArrowDownRight size={17} />
+              </button>
             </div>
 
-            <div className="welcome-content">
-              <div className="welcome-computer-icon">
-                <Monitor size={34} strokeWidth={1.4} />
+            <div className="hero-computer" aria-hidden="true">
+              <div className="computer-screen">
+                <div className="computer-screen-top">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="computer-screen-content">
+                  <Monitor size={44} strokeWidth={1.1} />
+                  <span>HELLO AGAIN.</span>
+                </div>
               </div>
-              <div>
-                <span className="welcome-kicker">HELLO, WORLD!</span>
-                <h2>Thanks for stopping by.</h2>
-                <p>
-                  This is my digital desktop: a place to explore my work,
-                  discover what I’m learning, and get to know me.
-                </p>
-                <button
-                  className="classic-button"
-                  type="button"
-                  onClick={() => openApp('About Me')}
-                >
-                  Open About Me
-                </button>
+              <div className="computer-chin">
+                <span className="computer-logo">◈</span>
               </div>
-            </div>
-
-            <div className="window-statusbar">
-              <span>Welcome to my portfolio</span>
-              <span>Ready</span>
+              <div className="computer-foot" />
+              <span className="computer-caption">A DESKTOP OF MY OWN</span>
             </div>
           </section>
-        )}
 
-        {activeApp && (
-          <WindowManager app={activeApp} onClose={closeApp} />
-        )}
+          <section className="workspace-section" id="about">
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">01 / ABOUT</span>
+                <h2>A little about me.</h2>
+              </div>
+              <span className="section-file">About Me.txt</span>
+            </div>
 
-        {!activeApp && (
-          <div className="desktop-note">
-            <span className="note-dot" />
-            Tip: double-click a desktop icon to open it.
-          </div>
-        )}
-      </section>
+            <div className="about-panel">
+              <div className="about-monogram">PL</div>
+              <div className="about-copy">
+                <h3>Software engineer by training. Game developer at heart.</h3>
+                <p>
+                  I’m a Software Engineering graduate from African Leadership
+                  University, where I earned First Class Honours. I enjoy
+                  creating useful applications and exploring the intersection
+                  of technology, design, and interactive experiences.
+                </p>
+                <p>
+                  Outside traditional software projects, I’m interested in
+                  building games and digital experiences that feel thoughtful,
+                  engaging, and distinctly their own.
+                </p>
+              </div>
+            </div>
 
-      <AppDock activeApp={activeApp} onOpen={openApp} />
+            <div className="fact-grid">
+              <article className="fact-card">
+                <GraduationCap size={20} />
+                <span>EDUCATION</span>
+                <strong>BSc Software Engineering</strong>
+                <p>First Class Honours</p>
+              </article>
+              <article className="fact-card">
+                <Code2 size={20} />
+                <span>FOCUS</span>
+                <strong>Full-stack development</strong>
+                <p>Building from interface to backend</p>
+              </article>
+              <article className="fact-card">
+                <Gamepad2 size={20} />
+                <span>EXPLORING</span>
+                <strong>Game development</strong>
+                <p>Interactive worlds and experiences</p>
+              </article>
+            </div>
+          </section>
+
+          <section className="workspace-section" id="projects">
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">02 / SELECTED WORK</span>
+                <h2>Things I’ve been building.</h2>
+              </div>
+              <span className="section-file">Projects.folder</span>
+            </div>
+
+            <p className="section-intro">
+              A selection of academic, personal, and in-progress projects.
+            </p>
+
+            <div className="projects-grid">
+              <article className="portfolio-project project-featured">
+                <div className="project-preview preview-gems">
+                  <span className="preview-index">PROJECT 001</span>
+                  <Layers3 size={42} strokeWidth={1.2} />
+                  <span className="preview-wordmark">junk &amp; gems</span>
+                  <span className="preview-subtitle">GIVE THINGS A SECOND LIFE</span>
+                </div>
+                <div className="project-details">
+                  <div className="project-meta">
+                    <span>MARKETPLACE</span>
+                    <span>CAPSTONE PROJECT</span>
+                  </div>
+                  <h3>Junk &amp; Gems Lesotho</h3>
+                  <p>
+                    An upcycling marketplace connecting people with items
+                    ready for a second life, encouraging reuse through a
+                    digital platform.
+                  </p>
+                  <div className="tech-tags">
+                    <span>Flutter</span>
+                    <span>React</span>
+                    <span>TypeScript</span>
+                    <span>Node.js</span>
+                    <span>PostgreSQL</span>
+                  </div>
+                </div>
+              </article>
+
+              <article className="portfolio-project">
+                <div className="project-preview preview-music">
+                  <span className="preview-index">PROJECT 002</span>
+                  <Music2 size={43} strokeWidth={1.2} />
+                  <span className="preview-wordmark">NOW PLAYING</span>
+                  <span className="preview-subtitle">YOU HEARD IT. NOW PROVE IT.</span>
+                </div>
+                <div className="project-details">
+                  <div className="project-meta">
+                    <span>MUSIC GAME</span>
+                    <span>IN DEVELOPMENT</span>
+                  </div>
+                  <h3>Now Playing</h3>
+                  <p>
+                    A music guessing game featuring artist, era, genre, and
+                    album-cover challenges, with progressive audio reveals
+                    and scoring.
+                  </p>
+                  <div className="tech-tags">
+                    <span>React</span>
+                    <span>TypeScript</span>
+                    <span>Vite</span>
+                    <span>Firebase</span>
+                  </div>
+                </div>
+              </article>
+
+              <article className="portfolio-project">
+                <div className="project-preview preview-dressup">
+                  <span className="preview-index">PROJECT 003</span>
+                  <Gamepad2 size={43} strokeWidth={1.2} />
+                  <span className="preview-wordmark">dress-up game</span>
+                  <span className="preview-subtitle">A CREATIVE PLAYGROUND</span>
+                </div>
+                <div className="project-details">
+                  <div className="project-meta">
+                    <span>INTERACTIVE GAME</span>
+                    <span>PERSONAL PROJECT</span>
+                  </div>
+                  <h3>Dress-Up Game</h3>
+                  <p>
+                    A personal game project exploring interactive dress-up
+                    mechanics and creative player expression.
+                  </p>
+                  <div className="tech-tags">
+                    <span>Web development</span>
+                    <span>Game development</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section className="workspace-section" id="skills">
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">03 / TOOLBOX</span>
+                <h2>My technical toolkit.</h2>
+              </div>
+              <span className="section-file">Skills.folder</span>
+            </div>
+
+            <div className="skills-grid">
+              <article className="skills-card">
+                <Code2 size={21} />
+                <h3>Languages</h3>
+                <p>TypeScript, JavaScript, Dart, SQL</p>
+              </article>
+              <article className="skills-card">
+                <Monitor size={21} />
+                <h3>Frontend</h3>
+                <p>React, HTML, CSS, Flutter</p>
+              </article>
+              <article className="skills-card">
+                <Layers3 size={21} />
+                <h3>Backend &amp; data</h3>
+                <p>Node.js, Express, PostgreSQL, Firebase</p>
+              </article>
+              <article className="skills-card">
+                <Folder size={21} />
+                <h3>Tools &amp; platforms</h3>
+                <p>Git, GitHub, REST APIs, Cloudinary</p>
+              </article>
+            </div>
+          </section>
+
+          <section className="workspace-section" id="cv">
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">04 / DOCUMENTS</span>
+                <h2>Curriculum vitae.</h2>
+              </div>
+              <span className="section-file">CV.pdf</span>
+            </div>
+
+            <div className="document-panel">
+              <div className="document-icon">
+                <FileText size={28} strokeWidth={1.4} />
+              </div>
+              <div className="document-copy">
+                <h3>My professional background</h3>
+                <p>
+                  My CV will be available here as a PDF. Add your final
+                  document to the public folder when you're ready.
+                </p>
+              </div>
+              <span className="document-status">PDF TO BE ADDED</span>
+            </div>
+          </section>
+
+          <section className="workspace-section" id="contact">
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">05 / GET IN TOUCH</span>
+                <h2>Have something in mind?</h2>
+              </div>
+              <span className="section-file">Contact.txt</span>
+            </div>
+
+            <div className="contact-panel">
+              <div>
+                <h3>Let’s make something meaningful.</h3>
+                <p>
+                  I’m interested in software engineering opportunities,
+                  creative collaborations, and game development.
+                </p>
+              </div>
+              <Mail size={27} strokeWidth={1.3} />
+            </div>
+          </section>
+
+          <section className="workspace-section socials-section" id="socials">
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">06 / ELSEWHERE</span>
+                <h2>Find me online.</h2>
+              </div>
+              <span className="section-file">Socials.folder</span>
+            </div>
+            <p className="section-intro">
+              My professional profiles and project repositories will be linked
+              here.
+            </p>
+            <div className="social-placeholder">
+              Add your GitHub and LinkedIn profile links here when you're ready.
+            </div>
+          </section>
+
+          <footer className="portfolio-footer">
+            <span>Designed and built with care.</span>
+            <span>© {new Date().getFullYear()} · PERSONAL PORTFOLIO</span>
+          </footer>
+        </div>
+      </div>
+
+      <AppDock
+        activeApp={selectedIcon}
+        onOpen={(label) => {
+          const shortcut = shortcuts.find((item) => item.label === label)
+
+if (shortcut) {
+  openSection(shortcut.label, shortcut.target)
+} else if (label === 'LinkedIn') {
+  openSection('Socials', 'socials')
+}
+        }}
+      />
     </main>
   )
 }
