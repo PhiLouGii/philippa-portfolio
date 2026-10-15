@@ -23,6 +23,7 @@ import AppDock from './AppDock'
 
 const shortcuts = [
   { label: 'About Me', icon: UserRound, target: 'about' },
+  { label: 'Slicedbread Labs', icon: Gamepad2, target: 'slicedbread-labs' },
   { label: 'Projects', icon: Code2, target: 'projects' },
   { label: 'Skills', icon: Folder, target: 'skills' },
   { label: 'My CV', icon: FileText, target: 'cv' },
@@ -89,7 +90,7 @@ export default function Desktop() {
           <section className="desktop-hero" id="home">
             <div className="hero-copy">
               <span className="desktop-eyebrow">
-                PERSONAL DESKTOP · PORTFOLIO 01
+                PHILIPPA'S PORTFOLIO · version 01
               </span>
 
               <h1>
@@ -181,10 +182,71 @@ export default function Desktop() {
           </section>
 
           
+          <section
+            className="workspace-section studio-section"
+            id="slicedbread-labs"
+          >
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">02 / THE STUDIO</span>
+                <h2>Something is cooking.</h2>
+              </div>
+              <span className="section-file">Slicedbread Labs.exe</span>
+            </div>
+
+            <div className="studio-panel">
+              <div className="studio-art">
+                <div className="studio-icon">
+                  <Gamepad2 size={42} strokeWidth={1.3} />
+                </div>
+                <span className="studio-art-label">SL / GAME STUDIO</span>
+                <span className="studio-decoration studio-decoration-one" />
+                <span className="studio-decoration studio-decoration-two" />
+              </div>
+
+              <div className="studio-copy">
+                <div className="studio-status">
+                  <span className="studio-status-dot" />
+                  IN THE WORKS
+                </div>
+
+                <h3>Slicedbread Labs</h3>
+
+                <p className="studio-tagline">
+                  Small studio. Big ideas.
+                </p>
+
+                <p>
+                  My independent gaming studio; a home for imaginative
+                  games, experimental ideas, and interactive worlds.
+                  I'm building something of my own, one game at a time.
+                </p>
+
+                <p>
+                  The studio website is still in development, but there's
+                  more to come. Stay tuned.
+                </p>
+
+                <a
+                  href="#slicedbread-labs"
+                  className="studio-sneak-peek"
+                  title="The Slicedbread Labs website is coming soon"
+                >
+                  Sneak Peek
+                  <ArrowUpRight size={16} />
+                </a>
+
+                <span className="studio-coming-soon">
+                  OFFICIAL STUDIO WEBSITE · COMING SOON
+                </span>
+              </div>
+            </div>
+          </section>
+          
           <section className="workspace-section" id="projects">
             <div className="section-heading">
               <div>
-                <span className="section-kicker">02 / SELECTED WORK</span>
+                <span className="section-kicker">03 / PROJECTS</span>
                 <h2>Things I’ve been building.</h2>
               </div>
               <span className="section-file">Projects.folder</span>
@@ -227,6 +289,26 @@ export default function Desktop() {
                     <span>Vite</span>
                     <span>Firebase</span>
                   </div>
+                  <div className="project-links">
+                    <a
+                      href="https://github.com/PhiLouGii/now-playing"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-action"
+                      aria-label="View Now Playing on GitHub"
+                      title="View source on GitHub"
+                    >
+                      <Code size={16} />
+                    </a>
+
+                    <a
+                      href="#"
+                      className="project-action project-live"
+                      aria-label="View Now Playing live demo"
+                    >
+                      Live <ArrowUpRight size={14} />
+                    </a>
+                  </div>
                 </div>
               </article>
 
@@ -253,8 +335,30 @@ export default function Desktop() {
                     can be added here.
                   </p>
                   <div className="tech-tags">
-                    <span>Hackathon</span>
-                    <span>2026 submission</span>
+                    <span>HTML</span>
+                    <span>TypeScript</span>
+                    <span>JavaScript</span>
+                    <span>CSS</span>
+                  </div>
+                   <div className="project-links">
+                    <a
+                      href="https://github.com/PhiLouGii/Gemini-Live-Agent-Challenge"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-action"
+                      aria-label="View Now Playing on GitHub"
+                      title="View source on GitHub"
+                    >
+                      <Code size={16} />
+                    </a>
+
+                    <a
+                      href="https://grandma-mode.netlify.app"
+                      className="project-action project-live"
+                      aria-label="View Now Playing live demo"
+                    >
+                      Live <ArrowUpRight size={14} />
+                    </a>
                   </div>
                 </div>
               </article>
@@ -304,7 +408,7 @@ export default function Desktop() {
           <section className="workspace-section" id="skills">
             <div className="section-heading">
               <div>
-                <span className="section-kicker">03 / TOOLBOX</span>
+                <span className="section-kicker">04 / TOOLBOX</span>
                 <h2>My technical toolkit.</h2>
               </div>
               <span className="section-file">Skills.folder</span>
@@ -337,7 +441,7 @@ export default function Desktop() {
           <section className="workspace-section" id="cv">
             <div className="section-heading">
               <div>
-                <span className="section-kicker">04 / DOCUMENTS</span>
+                <span className="section-kicker">05 / DOCUMENTS</span>
                 <h2>Curriculum vitae.</h2>
               </div>
               <span className="section-file">CV.pdf</span>
@@ -361,7 +465,7 @@ export default function Desktop() {
           <section className="workspace-section" id="contact">
             <div className="section-heading">
               <div>
-                <span className="section-kicker">05 / GET IN TOUCH</span>
+                <span className="section-kicker">06 / GET IN TOUCH</span>
                 <h2>Have something in mind?</h2>
               </div>
               <span className="section-file">Contact.txt</span>
@@ -382,7 +486,7 @@ export default function Desktop() {
           <section className="workspace-section socials-section" id="socials">
             <div className="section-heading">
               <div>
-                <span className="section-kicker">06 / ELSEWHERE</span>
+                <span className="section-kicker">07 / ELSEWHERE</span>
                 <h2>Find me online.</h2>
               </div>
               <span className="section-file">Socials.folder</span>
