@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Folder,
   UserRound,
@@ -18,7 +18,6 @@ import {
 } from 'lucide-react'
 
 import MenuBar from './MenuBar'
-import DesktopIcon from './DesktopIcon'
 import AppDock from './AppDock'
 
 const shortcuts = [
@@ -31,6 +30,71 @@ const shortcuts = [
   { label: 'GitHub', icon: Code, target: 'socials' },
   { label: 'Socials', icon: Globe, target: 'socials' },
 ]
+
+const terminalPhrases = [
+  "a developer with a writer's mind",
+  'git commit',
+  'hello world, meet philippa',
+  'works on philippa\'s machine',
+  'philippa coded this at 3AM and it still works',
+  'always learning something new',
+]
+
+function AnimatedTerminal() {
+  const [phraseIndex, setPhraseIndex] = useState(0)
+  const [displayedText, setDisplayedText] = useState('')
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  useEffect(() => {
+    const phrase = terminalPhrases[phraseIndex]
+    const isPhraseComplete = displayedText === phrase
+    const isTextEmpty = displayedText === ''
+
+    let delay = isDeleting ? 28 : 65
+
+    if (!isDeleting && isPhraseComplete) {
+      delay = 1800
+    } else if (isDeleting && isTextEmpty) {
+      delay = 350
+    }
+
+    const timeout = window.setTimeout(() => {
+      if (!isDeleting && isPhraseComplete) {
+        setIsDeleting(true)
+      } else if (isDeleting && isTextEmpty) {
+        setIsDeleting(false)
+        setPhraseIndex(
+          (current) => (current + 1) % terminalPhrases.length,
+        )
+      } else {
+        setDisplayedText(
+          phrase.slice(
+            0,
+            displayedText.length + (isDeleting ? -1 : 1),
+          ),
+        )
+      }
+    }, delay)
+
+    return () => window.clearTimeout(timeout)
+  }, [displayedText, isDeleting, phraseIndex])
+
+  return (
+    <div className="terminal-content">
+      <div className="terminal-label">A LITTLE ABOUT ME</div>
+
+      <div className="terminal-prompt">
+        <span className="terminal-prompt-symbol">&gt;</span>
+        <span className="terminal-typed-text">{displayedText}</span>
+        <span className="terminal-cursor" />
+      </div>
+
+      <div className="terminal-status">
+        {isDeleting ? 'CLEARING LINE...' : 'PROCESS RUNNING...'}
+      </div>
+    </div>
+  )
+}
 
 function scrollToSection(target: string) {
   document.getElementById(target)?.scrollIntoView({
@@ -53,15 +117,15 @@ export default function Desktop() {
 
       <div className="portfolio-layout">
         <aside className="desktop-sidebar">
-          <div className="sidebar-brand">
-            <div className="sidebar-brand-icon">
-              <Monitor size={20} />
-            </div>
-            <div>
-              <strong>Portfolio HD</strong>
-              <span>Personal computer</span>
-            </div>
-          </div>
+          
+        <div className="sidebar-brand">
+        <img
+          src="/images/philippa-logo.jpg"
+          alt="Philippa"
+          className="sidebar-logo"
+        />
+      </div>
+
 
           <div className="sidebar-divider" />
 
@@ -71,12 +135,17 @@ export default function Desktop() {
             <button
               type="button"
               key={label}
-              className={`sidebar-link ${selectedIcon === label ? 'sidebar-link-active' : ''}`}
+              className={`sidebar-link ${
+                selectedIcon === label ? 'sidebar-link-active' : ''
+              }`}
               onClick={() => openSection(label, target)}
             >
               <Icon size={17} strokeWidth={1.7} />
               <span>{label}</span>
-              <ArrowUpRight size={13} className="sidebar-link-arrow" />
+              <ArrowUpRight
+                size={13}
+                className="sidebar-link-arrow"
+              />
             </button>
           ))}
 
@@ -87,6 +156,7 @@ export default function Desktop() {
         </aside>
 
         <div className="portfolio-main">
+          {/* HERO */}
           <section className="desktop-hero" id="home">
             <div className="hero-copy">
               <span className="desktop-eyebrow">
@@ -120,19 +190,25 @@ export default function Desktop() {
                   <span />
                   <span />
                 </div>
+
                 <div className="computer-screen-content">
-                  <Monitor size={44} strokeWidth={1.1} />
-                  <span>HELLO AGAIN.</span>
+                  <AnimatedTerminal />
                 </div>
               </div>
+
               <div className="computer-chin">
                 <span className="computer-logo">◈</span>
               </div>
+
               <div className="computer-foot" />
-              <span className="computer-caption">A DESKTOP OF MY OWN</span>
+
+              <span className="computer-caption">
+                A DESKTOP OF MY OWN
+              </span>
             </div>
           </section>
 
+          {/* ABOUT */}
           <section className="workspace-section" id="about">
             <div className="section-heading">
               <div>
@@ -143,19 +219,28 @@ export default function Desktop() {
             </div>
 
             <div className="about-panel">
-              <div className="about-monogram">PL</div>
+              <img
+                src="/images/profile.jpg"
+                alt="Portrait of me"
+                className="about-photo"
+              />
+
               <div className="about-copy">
-                <h3>Software engineer by training. Game developer at heart.</h3>
+                <h3>
+                  Software engineer by training. Game developer at heart.
+                </h3>
+
                 <p>
-                  I’m a Software Engineering graduate from African Leadership
-                  University, Rwanda. I enjoy
-                  creating useful applications and exploring the intersection
-                  of technology, design, and interactive experiences.
+                  I’m a Software Engineering graduate from African
+                  Leadership University, Rwanda. I enjoy creating useful
+                  applications and exploring the intersection of technology,
+                  design, and interactive experiences.
                 </p>
+
                 <p>
                   Outside traditional software projects, I’m interested in
-                  building games and digital experiences that feel thoughtful,
-                  engaging, and distinctly their own.
+                  building games and digital experiences that feel
+                  thoughtful, engaging, and distinctly their own.
                 </p>
               </div>
             </div>
@@ -166,12 +251,14 @@ export default function Desktop() {
                 <span>EDUCATION</span>
                 <strong>BSc Software Engineering</strong>
               </article>
+
               <article className="fact-card">
                 <Code2 size={20} />
                 <span>FOCUS</span>
-                <strong>Full-stack & Mobile App development</strong>
+                <strong>Full-stack &amp; Mobile App development</strong>
                 <p>Building from interface to backend</p>
               </article>
+
               <article className="fact-card">
                 <Gamepad2 size={20} />
                 <span>EXPLORING</span>
@@ -181,7 +268,7 @@ export default function Desktop() {
             </div>
           </section>
 
-          
+          {/* SLICEDBREAD LABS */}
           <section
             className="workspace-section studio-section"
             id="slicedbread-labs"
@@ -199,7 +286,11 @@ export default function Desktop() {
                 <div className="studio-icon">
                   <Gamepad2 size={42} strokeWidth={1.3} />
                 </div>
-                <span className="studio-art-label">SL / GAME STUDIO</span>
+
+                <span className="studio-art-label">
+                  SL / GAME STUDIO
+                </span>
+
                 <span className="studio-decoration studio-decoration-one" />
                 <span className="studio-decoration studio-decoration-two" />
               </div>
@@ -232,8 +323,7 @@ export default function Desktop() {
                   className="studio-sneak-peek"
                   title="The Slicedbread Labs website is coming soon"
                 >
-                  Sneak Peek
-                  <ArrowUpRight size={16} />
+                  Sneak Peek <ArrowUpRight size={16} />
                 </a>
 
                 <span className="studio-coming-soon">
@@ -242,7 +332,8 @@ export default function Desktop() {
               </div>
             </div>
           </section>
-          
+
+          {/* PROJECTS */}
           <section className="workspace-section" id="projects">
             <div className="section-heading">
               <div>
@@ -264,9 +355,11 @@ export default function Desktop() {
                   <span className="project-status-ribbon">
                     WORK IN PROGRESS
                   </span>
+
                   <span className="preview-index">PROJECT 001 · 2026</span>
                   <Music2 size={43} strokeWidth={1.2} />
                   <span className="preview-wordmark">NOW PLAYING</span>
+
                   <span className="preview-subtitle">
                     YOU HEARD IT. NOW PROVE IT.
                   </span>
@@ -277,18 +370,22 @@ export default function Desktop() {
                     <span>MUSIC GAME</span>
                     <span>2026</span>
                   </div>
+
                   <h3>Now Playing</h3>
+
                   <p>
                     A music guessing game featuring artist, era, genre, and
                     album-cover challenges, with progressive audio reveals
                     and scoring.
                   </p>
+
                   <div className="tech-tags">
                     <span>React</span>
                     <span>TypeScript</span>
                     <span>Vite</span>
                     <span>Firebase</span>
                   </div>
+
                   <div className="project-links">
                     <a
                       href="https://github.com/PhiLouGii/now-playing"
@@ -315,12 +412,11 @@ export default function Desktop() {
               {/* PROJECT 002 — GRANDMA MODE */}
               <article className="portfolio-project">
                 <div className="project-preview preview-grandma">
-                  <span className="preview-index">PROJECT 002 · 2026</span>
-                  <Gamepad2 size={43} strokeWidth={1.2} />
-                  <span className="preview-wordmark">grandma mode</span>
-                  <span className="preview-subtitle">
-                    HACKATHON PROJECT
-                  </span>
+                  <img
+                    src="/images/grandma-mode.png"
+                    alt="Screenshot of the Grandma Mode game"
+                    className="project-screenshot"
+                  />
                 </div>
 
                 <div className="project-details">
@@ -328,25 +424,29 @@ export default function Desktop() {
                     <span>HACKATHON</span>
                     <span>2026</span>
                   </div>
+
                   <h3>Grandma Mode</h3>
+
                   <p>
                     A project developed and submitted for a hackathon in
                     2026. More details about the concept and implementation
                     can be added here.
                   </p>
+
                   <div className="tech-tags">
                     <span>HTML</span>
                     <span>TypeScript</span>
                     <span>JavaScript</span>
                     <span>CSS</span>
                   </div>
-                   <div className="project-links">
+
+                  <div className="project-links">
                     <a
                       href="https://github.com/PhiLouGii/Gemini-Live-Agent-Challenge"
                       target="_blank"
                       rel="noreferrer"
                       className="project-action"
-                      aria-label="View Now Playing on GitHub"
+                      aria-label="View Grandma Mode on GitHub"
                       title="View source on GitHub"
                     >
                       <Code size={16} />
@@ -354,8 +454,10 @@ export default function Desktop() {
 
                     <a
                       href="https://grandma-mode.netlify.app"
+                      target="_blank"
+                      rel="noreferrer"
                       className="project-action project-live"
-                      aria-label="View Now Playing live demo"
+                      aria-label="View Grandma Mode live demo"
                     >
                       Live <ArrowUpRight size={14} />
                     </a>
@@ -369,6 +471,7 @@ export default function Desktop() {
                   <span className="preview-index">PROJECT 003 · 2025</span>
                   <Layers3 size={42} strokeWidth={1.2} />
                   <span className="preview-wordmark">junk &amp; gems</span>
+
                   <span className="preview-subtitle">
                     GIVE THINGS A SECOND LIFE
                   </span>
@@ -379,12 +482,15 @@ export default function Desktop() {
                     <span>MARKETPLACE</span>
                     <span>CAPSTONE · 2025</span>
                   </div>
+
                   <h3>Junk &amp; Gems Lesotho</h3>
+
                   <p>
                     An upcycling marketplace connecting people with items
                     ready for a second life, encouraging reuse through a
                     digital platform.
                   </p>
+
                   <div className="tech-tags">
                     <span>Flutter</span>
                     <span>React</span>
@@ -398,13 +504,14 @@ export default function Desktop() {
 
             <div className="projects-more">
               <span>MORE WORK · MORE THINGS TO BUILD</span>
+
               <a href="#socials" className="projects-more-link">
                 View more projects <ArrowUpRight size={16} />
               </a>
             </div>
           </section>
 
-
+          {/* SKILLS */}
           <section className="workspace-section" id="skills">
             <div className="section-heading">
               <div>
@@ -420,16 +527,19 @@ export default function Desktop() {
                 <h3>Languages</h3>
                 <p>TypeScript, JavaScript, Dart, SQL</p>
               </article>
+
               <article className="skills-card">
                 <Monitor size={21} />
                 <h3>Frontend</h3>
                 <p>React, HTML, CSS, Flutter</p>
               </article>
+
               <article className="skills-card">
                 <Layers3 size={21} />
                 <h3>Backend &amp; data</h3>
                 <p>Node.js, Express, PostgreSQL, Firebase</p>
               </article>
+
               <article className="skills-card">
                 <Folder size={21} />
                 <h3>Tools &amp; platforms</h3>
@@ -438,6 +548,7 @@ export default function Desktop() {
             </div>
           </section>
 
+          {/* CV */}
           <section className="workspace-section" id="cv">
             <div className="section-heading">
               <div>
@@ -451,6 +562,7 @@ export default function Desktop() {
               <div className="document-icon">
                 <FileText size={28} strokeWidth={1.4} />
               </div>
+
               <div className="document-copy">
                 <h3>My professional background</h3>
                 <p>
@@ -458,10 +570,12 @@ export default function Desktop() {
                   document to the public folder when you're ready.
                 </p>
               </div>
+
               <span className="document-status">PDF TO BE ADDED</span>
             </div>
           </section>
 
+          {/* CONTACT */}
           <section className="workspace-section" id="contact">
             <div className="section-heading">
               <div>
@@ -479,11 +593,16 @@ export default function Desktop() {
                   creative collaborations, and game development.
                 </p>
               </div>
+
               <Mail size={27} strokeWidth={1.3} />
             </div>
           </section>
 
-          <section className="workspace-section socials-section" id="socials">
+          {/* SOCIALS */}
+          <section
+            className="workspace-section socials-section"
+            id="socials"
+          >
             <div className="section-heading">
               <div>
                 <span className="section-kicker">07 / ELSEWHERE</span>
@@ -491,18 +610,24 @@ export default function Desktop() {
               </div>
               <span className="section-file">Socials.folder</span>
             </div>
+
             <p className="section-intro">
-              My professional profiles and project repositories will be linked
-              here.
+              My professional profiles and project repositories will be
+              linked here.
             </p>
+
             <div className="social-placeholder">
-              Add your GitHub and LinkedIn profile links here when you're ready.
+              Add your GitHub and LinkedIn profile links here when you're
+              ready.
             </div>
           </section>
 
+          {/* FOOTER */}
           <footer className="portfolio-footer">
             <span>Designed and built with care.</span>
-            <span>© {new Date().getFullYear()} · PERSONAL PORTFOLIO</span>
+            <span>
+              © {new Date().getFullYear()} · PERSONAL PORTFOLIO
+            </span>
           </footer>
         </div>
       </div>
@@ -512,11 +637,11 @@ export default function Desktop() {
         onOpen={(label) => {
           const shortcut = shortcuts.find((item) => item.label === label)
 
-if (shortcut) {
-  openSection(shortcut.label, shortcut.target)
-} else if (label === 'LinkedIn') {
-  openSection('Socials', 'socials')
-}
+          if (shortcut) {
+            openSection(shortcut.label, shortcut.target)
+          } else if (label === 'LinkedIn') {
+            openSection('Socials', 'socials')
+          }
         }}
       />
     </main>
