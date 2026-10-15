@@ -1672,3 +1672,73 @@ button:focus-visible {
     text-align: left;
   }
 }
+
+
+
+/* PROJECT TIMELINE EXTRAS */
+
+.preview-grandma {
+  background: #e4dfeb;
+  color: #51465f;
+}
+
+.project-status-ribbon {
+  position: absolute;
+  top: 14px;
+  right: -34px;
+  z-index: 2;
+  width: 145px;
+  padding: 6px 0;
+  background: #81738f;
+  color: #fff;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-align: center;
+  transform: rotate(35deg);
+  transform-origin: center;
+}
+
+.preview-music {
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(48, 46, 51, 0.14);
+}
+
+.projects-more > span {
+  color: #81738f;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.projects-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #51465f;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap 180ms ease;
+}
+
+.projects-more-link:hover {
+  gap: 11px;
+}
+
+@media (max-width: 480px) {
+  .projects-more {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

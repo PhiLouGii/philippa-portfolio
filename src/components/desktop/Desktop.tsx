@@ -147,7 +147,7 @@ export default function Desktop() {
                 <h3>Software engineer by training. Game developer at heart.</h3>
                 <p>
                   I’m a Software Engineering graduate from African Leadership
-                  University, where I earned First Class Honours. I enjoy
+                  University, Rwanda. I enjoy
                   creating useful applications and exploring the intersection
                   of technology, design, and interactive experiences.
                 </p>
@@ -164,12 +164,11 @@ export default function Desktop() {
                 <GraduationCap size={20} />
                 <span>EDUCATION</span>
                 <strong>BSc Software Engineering</strong>
-                <p>First Class Honours</p>
               </article>
               <article className="fact-card">
                 <Code2 size={20} />
                 <span>FOCUS</span>
-                <strong>Full-stack development</strong>
+                <strong>Full-stack & Mobile App development</strong>
                 <p>Building from interface to backend</p>
               </article>
               <article className="fact-card">
@@ -181,6 +180,7 @@ export default function Desktop() {
             </div>
           </section>
 
+          
           <section className="workspace-section" id="projects">
             <div className="section-heading">
               <div>
@@ -191,49 +191,29 @@ export default function Desktop() {
             </div>
 
             <p className="section-intro">
-              A selection of academic, personal, and in-progress projects.
+              A collection of academic, personal, and hackathon projects,
+              organised from newest to oldest.
             </p>
 
             <div className="projects-grid">
+              {/* PROJECT 001 — NOW PLAYING */}
               <article className="portfolio-project project-featured">
-                <div className="project-preview preview-gems">
-                  <span className="preview-index">PROJECT 001</span>
-                  <Layers3 size={42} strokeWidth={1.2} />
-                  <span className="preview-wordmark">junk &amp; gems</span>
-                  <span className="preview-subtitle">GIVE THINGS A SECOND LIFE</span>
-                </div>
-                <div className="project-details">
-                  <div className="project-meta">
-                    <span>MARKETPLACE</span>
-                    <span>CAPSTONE PROJECT</span>
-                  </div>
-                  <h3>Junk &amp; Gems Lesotho</h3>
-                  <p>
-                    An upcycling marketplace connecting people with items
-                    ready for a second life, encouraging reuse through a
-                    digital platform.
-                  </p>
-                  <div className="tech-tags">
-                    <span>Flutter</span>
-                    <span>React</span>
-                    <span>TypeScript</span>
-                    <span>Node.js</span>
-                    <span>PostgreSQL</span>
-                  </div>
-                </div>
-              </article>
-
-              <article className="portfolio-project">
                 <div className="project-preview preview-music">
-                  <span className="preview-index">PROJECT 002</span>
+                  <span className="project-status-ribbon">
+                    WORK IN PROGRESS
+                  </span>
+                  <span className="preview-index">PROJECT 001 · 2026</span>
                   <Music2 size={43} strokeWidth={1.2} />
                   <span className="preview-wordmark">NOW PLAYING</span>
-                  <span className="preview-subtitle">YOU HEARD IT. NOW PROVE IT.</span>
+                  <span className="preview-subtitle">
+                    YOU HEARD IT. NOW PROVE IT.
+                  </span>
                 </div>
+
                 <div className="project-details">
                   <div className="project-meta">
                     <span>MUSIC GAME</span>
-                    <span>IN DEVELOPMENT</span>
+                    <span>2026</span>
                   </div>
                   <h3>Now Playing</h3>
                   <p>
@@ -250,31 +230,76 @@ export default function Desktop() {
                 </div>
               </article>
 
+              {/* PROJECT 002 — GRANDMA MODE */}
               <article className="portfolio-project">
-                <div className="project-preview preview-dressup">
-                  <span className="preview-index">PROJECT 003</span>
+                <div className="project-preview preview-grandma">
+                  <span className="preview-index">PROJECT 002 · 2026</span>
                   <Gamepad2 size={43} strokeWidth={1.2} />
-                  <span className="preview-wordmark">dress-up game</span>
-                  <span className="preview-subtitle">A CREATIVE PLAYGROUND</span>
+                  <span className="preview-wordmark">grandma mode</span>
+                  <span className="preview-subtitle">
+                    HACKATHON PROJECT
+                  </span>
                 </div>
+
                 <div className="project-details">
                   <div className="project-meta">
-                    <span>INTERACTIVE GAME</span>
-                    <span>PERSONAL PROJECT</span>
+                    <span>HACKATHON</span>
+                    <span>2026</span>
                   </div>
-                  <h3>Dress-Up Game</h3>
+                  <h3>Grandma Mode</h3>
                   <p>
-                    A personal game project exploring interactive dress-up
-                    mechanics and creative player expression.
+                    A project developed and submitted for a hackathon in
+                    2026. More details about the concept and implementation
+                    can be added here.
                   </p>
                   <div className="tech-tags">
-                    <span>Web development</span>
-                    <span>Game development</span>
+                    <span>Hackathon</span>
+                    <span>2026 submission</span>
+                  </div>
+                </div>
+              </article>
+
+              {/* PROJECT 003 — JUNK & GEMS */}
+              <article className="portfolio-project">
+                <div className="project-preview preview-gems">
+                  <span className="preview-index">PROJECT 003 · 2025</span>
+                  <Layers3 size={42} strokeWidth={1.2} />
+                  <span className="preview-wordmark">junk &amp; gems</span>
+                  <span className="preview-subtitle">
+                    GIVE THINGS A SECOND LIFE
+                  </span>
+                </div>
+
+                <div className="project-details">
+                  <div className="project-meta">
+                    <span>MARKETPLACE</span>
+                    <span>CAPSTONE · 2025</span>
+                  </div>
+                  <h3>Junk &amp; Gems Lesotho</h3>
+                  <p>
+                    An upcycling marketplace connecting people with items
+                    ready for a second life, encouraging reuse through a
+                    digital platform.
+                  </p>
+                  <div className="tech-tags">
+                    <span>Flutter</span>
+                    <span>React</span>
+                    <span>TypeScript</span>
+                    <span>Node.js</span>
+                    <span>PostgreSQL</span>
                   </div>
                 </div>
               </article>
             </div>
+
+            <div className="projects-more">
+              <span>MORE WORK · MORE THINGS TO BUILD</span>
+              <a href="#socials" className="projects-more-link">
+                View more projects <ArrowUpRight size={16} />
+              </a>
+            </div>
           </section>
+
 
           <section className="workspace-section" id="skills">
             <div className="section-heading">
