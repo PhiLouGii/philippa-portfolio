@@ -14,6 +14,7 @@ import {
 import MenuBar from './MenuBar'
 import DesktopIcon from './DesktopIcon'
 import AppDock from './AppDock'
+import WindowManager from '../windows/WindowManager'
 
 const shortcuts = [
   { label: 'About Me', icon: UserRound },
@@ -30,12 +31,16 @@ export default function Desktop() {
   const [activeApp, setActiveApp] = useState('')
 
   function openApp(app: string) {
-    setActiveApp(app)
     setSelectedIcon(app)
+    setActiveApp(app)
+  }
+
+  function closeApp() {
+    setActiveApp('')
   }
 
   return (
-    <main className="mac-desktop">
+    <main className="mac-desktop" onClick={() => undefined}>
       <MenuBar />
 
       <section className="desktop-workspace">
@@ -60,67 +65,59 @@ export default function Desktop() {
           ))}
         </div>
 
-        <section className="welcome-window" aria-label="Welcome window">
-          <div className="window-titlebar">
-            <div className="window-controls" aria-hidden="true">
-              <span />
-              <span />
-              <span />
+        {!activeApp && (
+          <section className="welcome-window" aria-label="Welcome window">
+            <div className="window-titlebar">
+              <div className="window-controls" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className="window-title">Welcome.txt</span>
+              <span className="window-title-spacer" />
             </div>
-            <span className="window-title">Welcome.txt</span>
-            <span className="window-title-spacer" />
-          </div>
 
-          <div className="welcome-content">
-            <div className="welcome-computer-icon">
-              <Monitor size={34} strokeWidth={1.4} />
+            <div className="welcome-content">
+              <div className="welcome-computer-icon">
+                <Monitor size={34} strokeWidth={1.4} />
+              </div>
+              <div>
+                <span className="welcome-kicker">HELLO, WORLD!</span>
+                <h2>Thanks for stopping by.</h2>
+                <p>
+                  This is my digital desktop: a place to explore my work,
+                  discover what I’m learning, and get to know me.
+                </p>
+                <button
+                  className="classic-button"
+                  type="button"
+                  onClick={() => openApp('About Me')}
+                >
+                  Open About Me
+                </button>
+              </div>
             </div>
-            <div>
-              <span className="welcome-kicker">HELLO, WORLD!</span>
-              <h2>Thanks for stopping by.</h2>
-              <p>
-                This is my digital desktop: a place to explore my work,
-                discover what I’m learning, and get to know me.
-              </p>
-              <button
-                className="classic-button"
-                type="button"
-                onClick={() => openApp('About Me')}
-              >
-                Open About Me
-              </button>
+
+            <div className="window-statusbar">
+              <span>Welcome to my portfolio</span>
+              <span>Ready</span>
             </div>
-          </div>
+          </section>
+        )}
 
-          <div className="window-statusbar">
-            <span>1 item selected area</span>
-            <span>Ready</span>
-          </div>
-        </section>
+        {activeApp && (
+          <WindowManager app={activeApp} onClose={closeApp} />
+        )}
 
-        <div className="desktop-note">
-          <span className="note-dot" />
-          Tip: double-click a desktop icon to open it.
-        </div>
+        {!activeApp && (
+          <div className="desktop-note">
+            <span className="note-dot" />
+            Tip: double-click a desktop icon to open it.
+          </div>
+        )}
       </section>
 
       <AppDock activeApp={activeApp} onOpen={openApp} />
-
-      {activeApp && (
-        <div className="selection-toast" role="status">
-          <Folder size={16} />
-          <span>
-            <strong>{activeApp}</strong> selected — window content coming soon.
-          </span>
-          <button
-            type="button"
-            onClick={() => setActiveApp('')}
-            aria-label="Dismiss message"
-          >
-            ×
-          </button>
-        </div>
-      )}
     </main>
   )
 }
