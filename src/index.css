@@ -2314,3 +2314,63 @@ button:focus-visible {
     transform: none;
   }
 }
+
+/* SOCIAL ICONS */
+.social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #81738f;
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.social-icons a:hover {
+  color: #302e33;
+  transform: translateY(-2px);
+}
+
+.social-icons a:focus-visible {
+  outline: 2px solid #81738f;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.social-icons svg {
+  width: 30px;
+  height: 30px;
+}
+
+.linkedin-lettermark {
+  font-family: Arial, sans-serif;
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-icons a {
+    transition: none;
+  }
+
+  .social-icons a:hover {
+    transform: none;
+  }
+}
+
+.linkedin-lettermark {
+  font-family: Arial, sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+}

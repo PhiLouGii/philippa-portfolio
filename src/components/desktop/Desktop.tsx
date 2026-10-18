@@ -17,6 +17,7 @@ import {
   Layers3,
   Database,
   Network,
+  BookOpen,
 } from 'lucide-react'
 
 
@@ -39,6 +40,7 @@ import {
   SiUnity,
   SiFigma,
   SiMongodb,
+  SiItchdotio,
 } from 'react-icons/si'
 
 
@@ -191,7 +193,7 @@ export default function Desktop() {
               <h1>
                 Hello, world.
                 <br />
-                <span>I'm a builder of things.</span>
+                <span>Coding. Learning. Solving.</span>
               </h1>
 
               <p>
@@ -731,18 +733,26 @@ export default function Desktop() {
                 <span className="section-kicker">07 / ELSEWHERE</span>
                 <h2>Find me online.</h2>
               </div>
-              <span className="section-file">Socials.folder</span>
+              <span className="section-file">socials.folder</span>
             </div>
+          <div className="social-icons">
+          <a href="https://github.com/PhiLouGii" aria-label="GitHub" title="GitHub">
+              <SiGithub />
+          </a>
+        <a href="https://www.linkedin.com/in/philippa-giibwa-38886824a" aria-label="LinkedIn" title="LinkedIn">
+    <span className="linkedin-lettermark">in</span>
+  </a>
 
-            <p className="section-intro">
-              My professional profiles and project repositories will be
-              linked here.
-            </p>
+  <a href="#" aria-label="itch.io" title="itch.io">
+    <SiItchdotio />
+  </a>
 
-            <div className="social-placeholder">
-              Add your GitHub and LinkedIn profile links here when you're
-              ready.
-            </div>
+  <a href="#" aria-label="Writing page coming soon" title="Writing">
+    <BookOpen />
+  </a>
+</div>
+
+
           </section>
 
           {/* FOOTER */}
