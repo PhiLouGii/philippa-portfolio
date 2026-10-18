@@ -15,7 +15,32 @@ import {
   Gamepad2,
   Music2,
   Layers3,
+  Database,
+  Network,
 } from 'lucide-react'
+
+
+import {
+  SiTypescript,
+  SiJavascript,
+  SiDart,
+  SiReact,
+  SiHtml5,
+  SiCss,
+  SiFlutter,
+  SiNodedotjs,
+  SiExpress,
+  SiPostgresql,
+  SiFirebase,
+  SiGit,
+  SiGithub,
+  SiCloudinary,
+  SiPython,
+  SiUnity,
+  SiFigma,
+  SiMongodb,
+} from 'react-icons/si'
+
 
 import MenuBar from './MenuBar'
 import AppDock from './AppDock'
@@ -533,42 +558,118 @@ export default function Desktop() {
             </div>
           </section>
 
-          {/* SKILLS */}
-          <section className="workspace-section" id="skills">
-            <div className="section-heading">
-              <div>
-                <span className="section-kicker">04 / TOOLBOX</span>
-                <h2>My technical toolkit.</h2>
-              </div>
-              <span className="section-file">Skills.folder</span>
-            </div>
+          
+{/* SKILLS */}
+<section className="workspace-section" id="skills">
+  <div className="section-heading">
+    <div>
+      <span className="section-kicker">04 / TOOLBOX</span>
+      <h2>My technical toolkit.</h2>
+    </div>
+    <span className="section-file">Skills.folder</span>
+  </div>
 
-            <div className="skills-grid">
-              <article className="skills-card">
-                <Code2 size={21} />
-                <h3>Languages</h3>
-                <p>TypeScript, JavaScript, Dart, SQL</p>
-              </article>
+  <p className="section-intro toolkit-intro">
+    The languages, frameworks, and tools I use to bring ideas to life.
+  </p>
 
-              <article className="skills-card">
-                <Monitor size={21} />
-                <h3>Frontend</h3>
-                <p>React, HTML, CSS, Flutter</p>
-              </article>
+  <div className="toolkit-grid">
+    {/* LANGUAGES */}
+    <article className="toolkit-card toolkit-lavender">
+      <div className="toolkit-card-heading">
+        <span className="toolkit-number">01</span>
+        <span className="toolkit-category-icon"><Code2 size={18} /></span>
+      </div>
 
-              <article className="skills-card">
-                <Layers3 size={21} />
-                <h3>Backend &amp; data</h3>
-                <p>Node.js, Express, PostgreSQL, Firebase</p>
-              </article>
+      <span className="toolkit-label">THE FOUNDATIONS</span>
+      <h3>Languages</h3>
+      <p className="toolkit-description">
+        The building blocks behind my projects.
+      </p>
 
-              <article className="skills-card">
-                <Folder size={21} />
-                <h3>Tools &amp; platforms</h3>
-                <p>Git, GitHub, REST APIs, Cloudinary</p>
-              </article>
-            </div>
-          </section>
+      <div className="toolkit-tags">
+        <span className="toolkit-tag"><SiTypescript /> TypeScript</span>
+        <span className="toolkit-tag"><SiJavascript /> JavaScript</span>
+        <span className="toolkit-tag"><SiPython /> Python</span>
+        <span className="toolkit-tag"><SiDart /> Dart</span>
+        <span className="toolkit-tag"><Database /> SQL</span>
+      </div>
+    </article>
+
+    {/* FRONTEND */}
+    <article className="toolkit-card toolkit-blue">
+      <div className="toolkit-card-heading">
+        <span className="toolkit-number">02</span>
+        <span className="toolkit-category-icon"><Monitor size={18} /></span>
+      </div>
+
+      <span className="toolkit-label">THE INTERFACE</span>
+      <h3>Frontend &amp; mobile</h3>
+      <p className="toolkit-description">
+        Turning ideas into interactive experiences.
+      </p>
+
+      <div className="toolkit-tags">
+        <span className="toolkit-tag"><SiReact /> React</span>
+        <span className="toolkit-tag"><SiHtml5 /> HTML</span>
+        <span className="toolkit-tag"><SiCss /> CSS</span>
+        <span className="toolkit-tag"><SiFlutter /> Flutter</span>
+      </div>
+    </article>
+
+    {/* BACKEND */}
+    <article className="toolkit-card toolkit-green">
+      <div className="toolkit-card-heading">
+        <span className="toolkit-number">03</span>
+        <span className="toolkit-category-icon"><Layers3 size={18} /></span>
+      </div>
+
+      <span className="toolkit-label">BEHIND THE SCENES</span>
+      <h3>Backend &amp; data</h3>
+      <p className="toolkit-description">
+        APIs, application logic, and data storage.
+      </p>
+
+      <div className="toolkit-tags">
+        <span className="toolkit-tag"><SiNodedotjs /> Node.js</span>
+        <span className="toolkit-tag"><SiExpress /> Express</span>
+        <span className="toolkit-tag"><SiPostgresql /> PostgreSQL</span>
+        <span className="toolkit-tag"><SiFirebase /> Firebase</span>
+        <span className="toolkit-tag"><SiMongodb /> MongoDB</span>
+      </div>
+    </article>
+
+    {/* TOOLS */}
+    <article className="toolkit-card toolkit-rose">
+      <div className="toolkit-card-heading">
+        <span className="toolkit-number">04</span>
+        <span className="toolkit-category-icon"><Folder size={18} /></span>
+      </div>
+
+      <span className="toolkit-label">MY WORKBENCH</span>
+      <h3>Tools &amp; platforms</h3>
+      <p className="toolkit-description">
+        The tools that keep my workflow moving.
+      </p>
+
+      <div className="toolkit-tags">
+        <span className="toolkit-tag"><SiGit /> Git</span>
+        <span className="toolkit-tag"><SiGithub /> GitHub</span>
+        <span className="toolkit-tag"><SiUnity /> Unity</span>
+        <span className="toolkit-tag"><SiFigma /> Figma</span>
+        <span className="toolkit-tag"><Network /> REST APIs</span>
+        <span className="toolkit-tag"><SiCloudinary /> Cloudinary</span>
+      </div>
+    </article>
+  </div>
+
+  <div className="toolkit-footer">
+    <span className="toolkit-footer-dot" />
+    <span>ALWAYS LEARNING · ALWAYS BUILDING</span>
+    <span className="toolkit-footer-symbol">✳</span>
+  </div>
+</section>
+
 
           {/* CV */}
           <section className="workspace-section" id="cv">
