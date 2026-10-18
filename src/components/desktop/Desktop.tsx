@@ -33,7 +33,7 @@ const shortcuts = [
 
 const terminalPhrases = [
   "a developer with a writer's mind",
-  'git commit',
+  'git commit -m"philippa works hard"',
   'hello world, meet philippa',
   'works on philippa\'s machine',
   'philippa coded this at 3AM and it still works',
@@ -231,8 +231,8 @@ export default function Desktop() {
                 </h3>
 
                 <p>
-                  I’m a Software Engineering graduate from African
-                  Leadership University, Rwanda. I enjoy creating useful
+                  I’m a Software Engineering, who specialised in FullStack Web Development. 
+                  I enjoy creating useful
                   applications and exploring the intersection of technology,
                   design, and interactive experiences.
                 </p>
@@ -340,7 +340,7 @@ export default function Desktop() {
                 <span className="section-kicker">03 / PROJECTS</span>
                 <h2>Things I’ve been building.</h2>
               </div>
-              <span className="section-file">Projects.folder</span>
+              <span className="section-file">projects.folder</span>
             </div>
 
             <p className="section-intro">
@@ -428,9 +428,8 @@ export default function Desktop() {
                   <h3>Grandma Mode</h3>
 
                   <p>
-                    A project developed and submitted for a hackathon in
-                    2026. More details about the concept and implementation
-                    can be added here.
+                    Grandma Mode is your personal AI web navigator. 
+                    It watches your screen, understands any website, speaks instructions clearly, and gets things done for you.
                   </p>
 
                   <div className="tech-tags">
@@ -486,9 +485,9 @@ export default function Desktop() {
                   <h3>Junk &amp; Gems Lesotho</h3>
 
                   <p>
-                    An upcycling marketplace connecting people with items
-                    ready for a second life, encouraging reuse through a
-                    digital platform.
+                    A cross-platform mobile app connecting waste donors, artisans, and creators in Lesotho. 
+                    It promotes upcycling and sustainable entrepreneurship by turning waste into valuable 
+                    products, reducing environmental pollution, and empowering communities.
                   </p>
 
                   <div className="tech-tags">
@@ -497,6 +496,29 @@ export default function Desktop() {
                     <span>TypeScript</span>
                     <span>Node.js</span>
                     <span>PostgreSQL</span>
+                  </div>
+
+                  <div className="project-links">
+                    <a
+                      href="https://github.com/PhiLouGii/junk_and_gems_capstone"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-action"
+                      aria-label="View Junk & Gems on GitHub"
+                      title="View source on GitHub"
+                    >
+                      <Code size={16} />
+                    </a>
+
+                    <a
+                      href="https://junk-and-gems-web.vercel.app"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-action project-live"
+                      aria-label="View Junk & Gems live demo"
+                    >
+                      Live <ArrowUpRight size={14} />
+                    </a>
                   </div>
                 </div>
               </article>
