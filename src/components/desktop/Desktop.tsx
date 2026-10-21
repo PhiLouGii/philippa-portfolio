@@ -41,6 +41,7 @@ import {
 import RoomScene from './RoomScene'
 import AboutWindow from './windows/AboutWindow'
 import ProjectsWindow from './windows/ProjectsWindow'
+import StudioWindow from './windows/StudioWindow'
 import MenuBar from './MenuBar'
 import AppDock from './AppDock'
 
@@ -75,7 +76,11 @@ export default function Desktop() {
   function openSection(label: string, target: string) {
   setSelectedIcon(label)
 
-  if (target === 'about' || target === 'projects') {
+  if (
+    target === 'about' ||
+    target === 'projects' ||
+    target === 'slicedbread-labs'
+  ) {
     setActiveWindow(target)
     return
   }
@@ -149,8 +154,11 @@ export default function Desktop() {
               <AboutWindow onClose={() => setActiveWindow(null)} />
             )}
             {activeWindow === 'projects' && (
-  <ProjectsWindow onClose={() => setActiveWindow(null)} />
-)}
+              <ProjectsWindow onClose={() => setActiveWindow(null)} />
+            )}
+            {activeWindow === 'slicedbread-labs' && (
+              <StudioWindow onClose={() => setActiveWindow(null)} />
+            )}
 
             <section className="portfolio-section studio-section" id="slicedbread-labs">
               <div className="section-heading">
