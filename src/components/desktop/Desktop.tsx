@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import {
   Folder,
   UserRound,
@@ -9,7 +8,6 @@ import {
   Code,
   Globe,
   Monitor,
-  ArrowDownRight,
   ArrowUpRight,
   GraduationCap,
   Gamepad2,
@@ -43,7 +41,7 @@ import {
   SiItchdotio,
 } from 'react-icons/si'
 
-
+import RoomScene from './RoomScene'
 import MenuBar from './MenuBar'
 import AppDock from './AppDock'
 
@@ -57,71 +55,6 @@ const shortcuts = [
   { label: 'GitHub', icon: Code, target: 'socials' },
   { label: 'Socials', icon: Globe, target: 'socials' },
 ]
-
-const terminalPhrases = [
-  "a developer with a writer's mind",
-  'git commit -m"philippa works hard"',
-  'hello world, meet philippa',
-  'works on philippa\'s machine',
-  'philippa coded this at 3AM and it still works',
-  'always learning something new',
-]
-
-function AnimatedTerminal() {
-  const [phraseIndex, setPhraseIndex] = useState(0)
-  const [displayedText, setDisplayedText] = useState('')
-  const [isDeleting, setIsDeleting] = useState(false)
-
-  useEffect(() => {
-    const phrase = terminalPhrases[phraseIndex]
-    const isPhraseComplete = displayedText === phrase
-    const isTextEmpty = displayedText === ''
-
-    let delay = isDeleting ? 28 : 65
-
-    if (!isDeleting && isPhraseComplete) {
-      delay = 1800
-    } else if (isDeleting && isTextEmpty) {
-      delay = 350
-    }
-
-    const timeout = window.setTimeout(() => {
-      if (!isDeleting && isPhraseComplete) {
-        setIsDeleting(true)
-      } else if (isDeleting && isTextEmpty) {
-        setIsDeleting(false)
-        setPhraseIndex(
-          (current) => (current + 1) % terminalPhrases.length,
-        )
-      } else {
-        setDisplayedText(
-          phrase.slice(
-            0,
-            displayedText.length + (isDeleting ? -1 : 1),
-          ),
-        )
-      }
-    }, delay)
-
-    return () => window.clearTimeout(timeout)
-  }, [displayedText, isDeleting, phraseIndex])
-
-  return (
-    <div className="terminal-content">
-      <div className="terminal-label">A LITTLE ABOUT ME</div>
-
-      <div className="terminal-prompt">
-        <span className="terminal-prompt-symbol">&gt;</span>
-        <span className="terminal-typed-text">{displayedText}</span>
-        <span className="terminal-cursor" />
-      </div>
-
-      <div className="terminal-status">
-        {isDeleting ? 'CLEARING LINE...' : 'PROCESS RUNNING...'}
-      </div>
-    </div>
-  )
-}
 
 function scrollToSection(target: string) {
   document.getElementById(target)?.scrollIntoView({
@@ -183,57 +116,18 @@ export default function Desktop() {
         </aside>
 
         <div className="portfolio-main">
-          {/* HERO */}
-          <section className="desktop-hero" id="home">
-            <div className="hero-copy">
-              <span className="desktop-eyebrow">
-                PHILIPPA'S PORTFOLIO · version 01
-              </span>
+          
+{/* INTERACTIVE ROOM */}
+<section className="room-landing" id="home" aria-label="Explore my portfolio">
+  <img
+    src="/images/portfolio-room.jpg"
+    alt="A softly lit retro computer desk with a framed portrait, books, computer, game controllers, globe lamp and vintage telephone."
+    className="room-background"
+  />
 
-              <h1>
-                Hello, world.
-                <br />
-                <span>Coding. Learning. Solving.</span>
-              </h1>
+  <RoomScene onOpen={openSection} />
+</section>
 
-              <p>
-                Software engineer, creative thinker, and aspiring game
-                developer. Welcome to my corner of the internet.
-              </p>
-
-              <button
-                type="button"
-                className="hero-link"
-                onClick={() => openSection('Projects', 'projects')}
-              >
-                Explore my work <ArrowDownRight size={17} />
-              </button>
-            </div>
-
-            <div className="hero-computer" aria-hidden="true">
-              <div className="computer-screen">
-                <div className="computer-screen-top">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-
-                <div className="computer-screen-content">
-                  <AnimatedTerminal />
-                </div>
-              </div>
-
-              <div className="computer-chin">
-                <span className="computer-logo">◈</span>
-              </div>
-
-              <div className="computer-foot" />
-
-              <span className="computer-caption">
-                A DESKTOP OF MY OWN
-              </span>
-            </div>
-          </section>
 
           {/* ABOUT */}
           <section className="workspace-section" id="about">
@@ -757,9 +651,9 @@ export default function Desktop() {
 
           {/* FOOTER */}
           <footer className="portfolio-footer">
-            <span>Designed and built with care.</span>
+            <span>Designed and built with love.</span>
             <span>
-              © {new Date().getFullYear()} · PERSONAL PORTFOLIO
+              © {new Date().getFullYear()} · PHILIPPA'S PORTFOLIO
             </span>
           </footer>
         </div>

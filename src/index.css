@@ -2374,3 +2374,238 @@ button:focus-visible {
   letter-spacing: -1px;
   line-height: 1;
 }
+
+
+/* =====================================
+   INTERACTIVE PORTFOLIO ROOM
+   ===================================== */
+
+.room-landing {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1305 / 816;
+  overflow: hidden;
+  isolation: isolate;
+  background: #b8acae;
+  border: 1px solid rgba(75, 63, 75, 0.2);
+  border-radius: 5px;
+}
+
+.room-background {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.room-hotspot {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  padding: 7px 11px;
+  border: 1px solid rgba(239, 231, 238, 0.75);
+  border-radius: 4px;
+  background: rgba(48, 43, 51, 0.76);
+  color: #fffafc;
+  font-family: "Courier New", monospace;
+  font-size: clamp(8px, 0.85vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 2px 8px rgba(35, 27, 37, 0.12);
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.room-hotspot:hover {
+  background: #81738f;
+  border-color: #f4eafa;
+  transform: translate(-50%, -54%);
+  box-shadow: 0 5px 14px rgba(35, 27, 37, 0.2);
+}
+
+.room-hotspot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Object positions — fine-tune after viewing in the browser */
+
+.hotspot-about {
+  left: 12%;
+  top: 35%;
+}
+
+.hotspot-projects {
+  left: 35%;
+  top: 44%;
+}
+
+.hotspot-studio {
+  left: 66%;
+  top: 66%;
+}
+
+.hotspot-toolkit {
+  left: 42%;
+  top: 24%;
+}
+
+.hotspot-cv {
+  left: 61%;
+  top: 29%;
+}
+
+.hotspot-writing {
+  left: 15%;
+  top: 65%;
+}
+
+.hotspot-contact {
+  left: 88%;
+  top: 68%;
+}
+
+.hotspot-online {
+  left: 80%;
+  top: 44%;
+}
+
+@media (max-width: 600px) {
+  .room-landing {
+    border-radius: 3px;
+  }
+
+  .room-hotspot {
+    padding: 5px 6px;
+    font-size: clamp(7px, 1.8vw, 9px);
+    letter-spacing: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-hotspot {
+    transition: none;
+  }
+
+  .room-hotspot:hover {
+    transform: translate(-50%, -50%);
+  }
+}
+
+
+/* RETRO PORTFOLIO WINDOWS */
+
+.portfolio-window-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(35, 30, 39, 0.32);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.portfolio-window {
+  width: min(760px, 100%);
+  max-height: min(80vh, 760px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #302e33;
+  background: #f8f7f4;
+  border: 1px solid #81738f;
+  border-radius: 7px;
+  box-shadow:
+    0 24px 70px rgba(35, 30, 39, 0.24),
+    0 3px 0 rgba(129, 115, 143, 0.18);
+}
+
+.portfolio-window-titlebar {
+  display: grid;
+  grid-template-columns: 76px 1fr 76px;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 12px;
+  background: #e5deed;
+  border-bottom: 1px solid #c8bedb;
+}
+
+.portfolio-window-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.portfolio-window-controls span {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border: 1px solid #a99bb9;
+  border-radius: 3px;
+  background: #f8f7f4;
+}
+
+.portfolio-window-title {
+  overflow: hidden;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portfolio-window-close {
+  justify-self: end;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: #302e33;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.portfolio-window-close:hover {
+  background: #d5c9e2;
+  border-color: #b5a5c7;
+}
+
+.portfolio-window-close:focus-visible {
+  outline: 2px solid #81738f;
+  outline-offset: 2px;
+}
+
+.portfolio-window-content {
+  overflow-y: auto;
+  padding: 24px;
+}
+
+@media (max-width: 600px) {
+  .portfolio-window-backdrop {
+    padding: 12px;
+  }
+
+  .portfolio-window {
+    max-height: 88vh;
+  }
+
+  .portfolio-window-content {
+    padding: 16px;
+  }
+}
