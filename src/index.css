@@ -2609,3 +2609,40 @@ button:focus-visible {
     padding: 16px;
   }
 }
+
+
+/* ABOUT WINDOW */
+
+.about-window {
+  width: min(700px, 100%);
+}
+
+.about-window-body {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.75fr) minmax(0, 1.4fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.about-window-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid #d5d2cc;
+  border-radius: 4px;
+}
+
+.about-window-text h2 {
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  .about-window-body {
+    grid-template-columns: 1fr;
+  }
+
+  .about-window-portrait img {
+    max-width: 180px;
+  }
+}
