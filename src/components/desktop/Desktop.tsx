@@ -9,7 +9,6 @@ import {
   Code,
   Globe,
   ArrowUpRight,
-  GraduationCap,
   Gamepad2,
   Music2,
   Layers3,
@@ -41,6 +40,7 @@ import {
 
 import RoomScene from './RoomScene'
 import AboutWindow from './windows/AboutWindow'
+import ProjectsWindow from './windows/ProjectsWindow'
 import MenuBar from './MenuBar'
 import AppDock from './AppDock'
 
@@ -73,15 +73,15 @@ export default function Desktop() {
   const [selectedIcon, setSelectedIcon] = useState<string>('')
 
   function openSection(label: string, target: string) {
-    setSelectedIcon(label)
+  setSelectedIcon(label)
 
-    if (target === 'about') {
-      setActiveWindow('about')
-      return
-    }
-
-    scrollToSection(target)
+  if (target === 'about' || target === 'projects') {
+    setActiveWindow(target)
+    return
   }
+
+  scrollToSection(target)
+}
 
   function handleDockOpen(label: string) {
     const shortcut = shortcuts.find((item) => item.label === label)
@@ -148,6 +148,9 @@ export default function Desktop() {
             {activeWindow === 'about' && (
               <AboutWindow onClose={() => setActiveWindow(null)} />
             )}
+            {activeWindow === 'projects' && (
+  <ProjectsWindow onClose={() => setActiveWindow(null)} />
+)}
 
             <section className="portfolio-section studio-section" id="slicedbread-labs">
               <div className="section-heading">
