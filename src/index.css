@@ -2518,15 +2518,19 @@ button:focus-visible {
 }
 
 .portfolio-window {
-  width: min(760px, 100%);
-  max-height: min(80vh, 760px);
+  width: min(900px, 100%);
+  max-height: min(88vh, 900px);
+  max-height: min(88dvh, 900px);
+
   display: flex;
   flex-direction: column;
   overflow: hidden;
+
   color: #302e33;
   background: #f8f7f4;
   border: 1px solid #81738f;
   border-radius: 7px;
+
   box-shadow:
     0 24px 70px rgba(35, 30, 39, 0.24),
     0 3px 0 rgba(129, 115, 143, 0.18);
@@ -2649,10 +2653,11 @@ button:focus-visible {
 
 
 .projects-window {
-  width: min(760px, 100%);
+  width: min(960px, 100%);
 }
 
 .projects-window .portfolio-window-content {
+  padding: 30px;
   background: #eeebf0;
 }
 
@@ -2809,28 +2814,49 @@ button:focus-visible {
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 18px;
+  align-items: center;
+  gap: 10px;
   margin-top: 22px;
 }
 
 .project-links a {
-  color: #68517e;
-  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #cbbdd6;
+  border-radius: 3px;
+  background: #eee7f4;
+  color: #59466b;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
   font-weight: bold;
   text-decoration: none;
-  overflow-wrap: anywhere;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
 .project-links a:hover {
-  color: #392749;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: #dfd1eb;
+  border-color: #a995bc;
 }
 
-.project-links a:focus-visible,
-.project-carousel-controls button:focus-visible {
+.project-links a:focus-visible {
   outline: 2px solid #8b6ba6;
-  outline-offset: 4px;
+  outline-offset: 3px;
+}
+
+.live-link-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7c9b75;
+  box-shadow: 0 0 5px rgba(124, 155, 117, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-links a {
+    transition: none;
+  }
 }
 
 .project-carousel-controls {
