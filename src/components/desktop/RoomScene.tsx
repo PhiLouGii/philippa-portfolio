@@ -6,7 +6,7 @@ type RoomSceneProps = {
 const hotspots = [
   { label: 'About me', target: 'about', className: 'hotspot-about', ariaLabel: 'Explore About Me' },
   { label: 'My projects', target: 'projects', className: 'hotspot-projects', ariaLabel: 'Explore my projects' },
-  { label: 'Slicedbread Labs', target: 'slicedbread-labs', className: 'hotspot-studio', ariaLabel: 'Explore Slicedbread Labs' },
+  { label: 'Slicedbread Labs', target: 'slicedbread-labs', className: 'hotspot-studio', ariaLabel: 'My Startup' },
   { label: 'Technical toolkit', target: 'skills', className: 'hotspot-toolkit', ariaLabel: 'Explore my technical toolkit' },
   { label: 'My CV', target: 'cv', className: 'hotspot-cv', ariaLabel: 'View my CV' },
   { label: 'Writing', target: 'writing', className: 'hotspot-writing', ariaLabel: 'Explore my writing' },
