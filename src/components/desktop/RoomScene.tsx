@@ -36,7 +36,7 @@ const hotspots = [
   },
   {
     label: 'Writing',
-    target: 'socials',
+    target: 'writing',
     className: 'hotspot-writing',
     ariaLabel: 'Writing page coming soon',
   },

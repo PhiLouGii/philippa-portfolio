@@ -44,6 +44,7 @@ import ProjectsWindow from './windows/ProjectsWindow'
 import StudioWindow from './windows/StudioWindow'
 import ToolkitWindow from './windows/ToolkitWindow'
 import CVWindow from './windows/CVWindow'
+import WritingWindow from './windows/WritingWindow'
 import MenuBar from './MenuBar'
 import AppDock from './AppDock'
 
@@ -83,7 +84,8 @@ export default function Desktop() {
   target === 'projects' ||
   target === 'slicedbread-labs' ||
   target === 'skills' ||
-  target === 'cv'
+  target === 'cv' ||
+  target === 'writing'
 ) {
   setActiveWindow(target)
   return
@@ -168,6 +170,9 @@ export default function Desktop() {
             )}
             {activeWindow === 'cv' && (
               <CVWindow onClose={() => setActiveWindow(null)} />
+            )}
+            {activeWindow === 'writing' && (
+              <WritingWindow onClose={() => setActiveWindow(null)} />
             )}
 
             <section className="portfolio-section studio-section" id="slicedbread-labs">
