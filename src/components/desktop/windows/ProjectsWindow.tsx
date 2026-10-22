@@ -43,6 +43,7 @@ const projects = [
     technologies: ['Flutter', 'React', 'Node.js', 'PostgreSQL'],
     github: 'https://github.com/PhiLouGii/junk_and_gems_capstone',
     live: 'https://junk-and-gems-web.vercel.app',
+    image: '/images/junk-and-gems.png',
     icon: Database,
     className: 'gems-project',
   },
