@@ -42,6 +42,7 @@ import RoomScene from './RoomScene'
 import AboutWindow from './windows/AboutWindow'
 import ProjectsWindow from './windows/ProjectsWindow'
 import StudioWindow from './windows/StudioWindow'
+import ToolkitWindow from './windows/ToolkitWindow'
 import MenuBar from './MenuBar'
 import AppDock from './AppDock'
 
@@ -77,13 +78,14 @@ export default function Desktop() {
   setSelectedIcon(label)
 
   if (
-    target === 'about' ||
-    target === 'projects' ||
-    target === 'slicedbread-labs'
-  ) {
-    setActiveWindow(target)
-    return
-  }
+  target === 'about' ||
+  target === 'projects' ||
+  target === 'slicedbread-labs' ||
+  target === 'skills'
+) {
+  setActiveWindow(target)
+  return
+}
 
   scrollToSection(target)
 }
@@ -158,6 +160,9 @@ export default function Desktop() {
             )}
             {activeWindow === 'slicedbread-labs' && (
               <StudioWindow onClose={() => setActiveWindow(null)} />
+            )}
+            {activeWindow === 'skills' && (
+              <ToolkitWindow onClose={() => setActiveWindow(null)} />
             )}
 
             <section className="portfolio-section studio-section" id="slicedbread-labs">
