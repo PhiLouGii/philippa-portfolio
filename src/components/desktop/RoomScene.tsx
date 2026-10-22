@@ -21,25 +21,27 @@ export default function RoomScene({ onOpen }: RoomSceneProps) {
       id="home"
       aria-label="Explore my portfolio"
     >
-      <div className="room-scene">
-        <img
-          src="/images/portfolio-room.png"
-          alt="Philippa's cozy bedroom to showcase her corner of the internet."
-          className="room-background"
-        />
+      
+<div className="room-scene">
+  <img
+    src="/images/portfolio-room.png"
+    alt="Philippa's cozy bedroom to showcase her corner of the internet."
+    className="room-background"
+  />
 
-        {hotspots.map((hotspot) => (
-          <button
-            key={hotspot.className}
-            type="button"
-            className={`room-hotspot ${hotspot.className}`}
-            onClick={() => onOpen(hotspot.label, hotspot.target)}
-            aria-label={hotspot.ariaLabel}
-          >
-            {hotspot.label}
-          </button>
-        ))}
-      </div>
+  {hotspots.map((hotspot) => (
+    <button
+      key={hotspot.className}
+      type="button"
+      className={`room-hotspot ${hotspot.className}`}
+      onClick={() => onOpen(hotspot.label, hotspot.target)}
+      aria-label={hotspot.ariaLabel}
+    >
+      {hotspot.label}
+    </button>
+  ))}
+</div>
+
     </section>
   )
 }

@@ -3439,7 +3439,6 @@ button:focus-visible {
   }
 }
 
-
 html,
 body,
 #root {
@@ -3472,15 +3471,44 @@ body {
   overflow: hidden;
 }
 
+.room-scene {
+  position: relative;
+  flex: none;
+  width: min(100%, calc(100dvh * 1305 / 816));
+  aspect-ratio: 1305 / 816;
+}
+
 .room-background {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
+}
+
+.room-hotspot {
+  position: absolute;
+  z-index: 2;
 }
 
 .room-roles,
 .room-instruction {
+  position: absolute;
+  z-index: 10;
+}
+
+.room-roles {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  z-index: 10;
+}
+
+.room-instruction {
+  position: absolute;
+  left: 2%;
+  bottom: 2%;
   z-index: 10;
 }
