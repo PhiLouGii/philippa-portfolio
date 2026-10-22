@@ -11,6 +11,7 @@ import WritingWindow from './windows/WritingWindow'
 import OnlineWindow from './windows/OnlineWindow'
 import ContactWindow from './windows/ContactWindow'
 import MagicCursor from './MagicCursor'
+import SideDecorations from './SideDecorations'
 
 import './Desktop.css'
 
@@ -40,6 +41,7 @@ export default function Desktop() {
 
   return (
     <main className="portfolio-desktop">
+      <SideDecorations />
   <MagicCursor />
   <div className="room-container">
     <RoomScene onOpen={openSection} />

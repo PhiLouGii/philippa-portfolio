@@ -1,0 +1,143 @@
+.side-decorations {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+}
+
+.system-panel {
+  position: absolute;
+  top: 50%;
+  left: max(24px, calc((100vw - 1305px) / 2 - 205px));
+  width: 160px;
+  transform: translateY(-50%);
+  border: 1px solid rgba(222, 202, 238, 0.45);
+  border-radius: 5px;
+  background: rgba(51, 43, 54, 0.82);
+  color: #f0e6f5;
+  box-shadow: 0 8px 24px rgba(25, 18, 28, 0.12);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(5px);
+}
+
+.system-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  border-bottom: 1px solid rgba(222, 202, 238, 0.25);
+  font-weight: bold;
+}
+
+.system-status-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #c6a5ed;
+  box-shadow: 0 0 7px rgba(198, 165, 237, 0.8);
+}
+
+.system-panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 10px;
+}
+
+.system-label {
+  margin-top: 5px;
+  color: #b9a5c4;
+  font-size: 8px;
+}
+
+.system-value {
+  color: #f4eafa;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.system-panel-footer {
+  padding: 8px 10px;
+  border-top: 1px solid rgba(222, 202, 238, 0.25);
+  color: #b9a5c4;
+  font-size: 8px;
+}
+
+.side-sparkles {
+  position: absolute;
+  top: 20%;
+  right: max(35px, calc((100vw - 1305px) / 2 - 155px));
+  width: 100px;
+  height: 380px;
+  color: #6d5b82;
+}
+
+.side-sparkle {
+  position: absolute;
+  display: block;
+  text-shadow: 0 0 10px rgba(203, 169, 255, 0.7);
+  animation: side-sparkle-float 4s ease-in-out infinite;
+}
+
+.sparkle-one {
+  top: 8%;
+  left: 25%;
+  font-size: 17px;
+}
+
+.sparkle-two {
+  top: 28%;
+  left: 70%;
+  font-size: 23px;
+  animation-delay: -1s;
+}
+
+.sparkle-three {
+  top: 53%;
+  left: 38%;
+  font-size: 13px;
+  animation-delay: -2.5s;
+}
+
+.sparkle-four {
+  top: 72%;
+  left: 75%;
+  font-size: 30px;
+  animation-delay: -1.5s;
+}
+
+.sparkle-five {
+  top: 88%;
+  left: 15%;
+  font-size: 20px;
+  animation-delay: -3s;
+}
+
+.sparkle-six {
+  top: 30%;
+  left: -25%;
+  font-size: 40px;
+  animation-delay: -3s;
+}
+
+@keyframes side-sparkle-float {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(0) scale(0.9);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: translateY(-8px) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-sparkle {
+    animation: none;
+  }
+}
