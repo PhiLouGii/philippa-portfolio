@@ -1,107 +1,125 @@
-
-import {
-  Gamepad2,
-  FlaskConical,
-  Lightbulb,
-  ArrowUpRight,
-  CircleDot,
-} from 'lucide-react'
+import { ArrowUpRight, Gamepad2 } from 'lucide-react'
 import PortfolioWindow from './PortfolioWindow'
 
 type StudioWindowProps = {
   onClose: () => void
 }
 
+const studioGames = [
+  {
+    number: '01',
+    name: 'Scenes: High School Days',
+    type: 'VISUAL NOVEL · LIFE SIMULATION',
+    description:
+      'A high school life-simulation game about navigating classes, friendships, relationships, and the everyday choices that shape your story.',
+    status: 'IN DEVELOPMENT',
+  },
+  {
+    number: '02',
+    name: 'The Archives',
+    type: 'MYSTERY · DETECTIVE',
+    description:
+      'A cozy mystery and detective game about gathering clues and evidence to discover information.',
+    status: 'IN DEVELOPMENT',
+  },
+]
+
 export default function StudioWindow({ onClose }: StudioWindowProps) {
   return (
     <PortfolioWindow
-      title="Slicedbread Labs"
+      title="SlicedBread Labs"
       onClose={onClose}
       className="studio-window"
     >
-      <div className="studio-window-intro">
-        <div className="studio-window-icon">
-          <Gamepad2 size={34} strokeWidth={1.4} />
-        </div>
+      <div className="studio-profile">
+        <header className="studio-hero">
+          <p className="studio-eyebrow">
+            INDEPENDENT GAME STUDIO <span> / EST. 2026</span>
+          </p>
 
-        <div>
-          <p className="section-kicker">INDEPENDENT CREATIVE STUDIO</p>
-          <h2>Slicedbread Labs</h2>
-          <p className="studio-window-tagline">
+          <div className="studio-brand">
+            <div className="studio-logo-frame">
+              <img
+                src="/images/slicedbread-labs-logo.png"
+                alt="SlicedBread Labs logo"
+              />
+            </div>
+
+            <div className="studio-brand-copy">
+              <h2>SlicedBread Labs</h2>
+              <p className="studio-founder-title">
+                CREATIVE DIRECTOR &amp; FOUNDER
+              </p>
+            </div>
+          </div>
+
+          <p className="studio-tagline">
             Small worlds. Big ideas.
           </p>
-        </div>
-      </div>
 
-      <div className="studio-window-status">
-        <CircleDot size={14} />
-        <span>EXPERIMENTING &amp; BUILDING</span>
-      </div>
-
-      <p className="studio-window-description">
-        Slicedbread Labs is my personal space for exploring game development,
-        interactive storytelling, and playful software. It’s where technical
-        experiments meet creative ideas, and where small concepts can grow
-        into something bigger.
-      </p>
-
-      <div className="studio-window-values">
-        <article>
-          <div className="studio-value-icon">
-            <Gamepad2 size={21} />
-          </div>
-          <h3>Game development</h3>
-          <p>
-            Building playful experiences, experimenting with mechanics,
-            and creating worlds worth exploring.
+          <p className="studio-description">
+            An independent game studio creating imaginative games,
+            interactive experiences, and worlds worth getting lost in.
           </p>
-        </article>
 
-        <article>
-          <div className="studio-value-icon">
-            <FlaskConical size={21} />
+          <div className="studio-ownership-note">
+            <span className="studio-live-dot" />
+            <span>INDEPENDENTLY CONCEIVED &amp; IN DEVELOPMENT</span>
           </div>
-          <h3>Experiments</h3>
-          <p>
-            Prototyping ideas, testing new technologies, and learning by
-            making things.
-          </p>
-        </article>
 
-        <article>
-          <div className="studio-value-icon">
-            <Lightbulb size={21} />
+          <button
+            type="button"
+            className="studio-visit-button"
+            disabled
+            title="The studio website is coming soon"
+          >
+            CHECK IT OUT
+            <ArrowUpRight size={16} />
+            <span className="studio-button-note">COMING SOON</span>
+          </button>
+        </header>
+
+        <section className="studio-productions">
+          <div className="studio-section-heading">
+            <div>
+              <p className="studio-eyebrow">THE WORKSHOP</p>
+              <h3>Original productions</h3>
+            </div>
+            <span className="studio-game-count">02 PROJECTS</span>
           </div>
-          <h3>Interactive stories</h3>
-          <p>
-            Exploring narrative, character-driven experiences, and the
-            ways people interact with digital worlds.
-          </p>
-        </article>
+
+          <div className="studio-game-list">
+            {studioGames.map((game) => (
+              <article className="studio-game" key={game.number}>
+                <span className="studio-game-number">{game.number}</span>
+
+                <div className="studio-game-copy">
+                  <p className="studio-game-type">{game.type}</p>
+                  <h4>{game.name}</h4>
+                  <p className="studio-game-description">
+                    {game.description}
+                  </p>
+                  <span className="studio-game-status">
+                    {game.status}
+                  </span>
+                </div>
+
+                <Gamepad2
+                  className="studio-game-mark"
+                  size={22}
+                  strokeWidth={1.4}
+                  aria-hidden="true"
+                />
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <footer className="studio-footer">
+          <span>SLICEDBREAD LABS</span>
+          <span>BUILT FROM AN IDEA.</span>
+        </footer>
       </div>
-
-      <div className="studio-window-feature">
-        <div className="studio-feature-heading">
-          <span className="section-kicker">CURRENTLY EXPLORING</span>
-          <ArrowUpRight size={17} />
-        </div>
-
-        <h3>Ideas in the workshop</h3>
-        <p>
-          From visual novels to experimental game concepts, the workshop is
-          where unfinished ideas get room to breathe.
-        </p>
-
-        <div className="studio-feature-tags">
-          <span>Game prototypes</span>
-          <span>Visual novels</span>
-          <span>Creative coding</span>
-        </div>
-      </div>
-
-      <p className="studio-window-footer">
-        MADE WITH CURIOSITY · SLICEDBREAD LABS
-      </p>
     </PortfolioWindow>
   )
 }
