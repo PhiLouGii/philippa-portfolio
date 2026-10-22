@@ -10,6 +10,7 @@ import CVWindow from './windows/CVWindow'
 import WritingWindow from './windows/WritingWindow'
 import OnlineWindow from './windows/OnlineWindow'
 import ContactWindow from './windows/ContactWindow'
+import MagicCursor from './MagicCursor'
 
 import './Desktop.css'
 
@@ -39,6 +40,7 @@ export default function Desktop() {
 
   return (
     <main className="portfolio-desktop">
+  <MagicCursor />
   <div className="room-container">
     <RoomScene onOpen={openSection} />
   </div>

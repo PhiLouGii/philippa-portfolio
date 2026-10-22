@@ -1,0 +1,88 @@
+
+@media (hover: hover) and (pointer: fine) and (min-width: 601px) {
+  .magic-cursor {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .magic-cursor-glow {
+    position: absolute;
+    left: var(--cursor-x, -100px);
+    top: var(--cursor-y, -100px);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(210, 181, 255, 0.34) 0%,
+      rgba(186, 148, 255, 0.16) 45%,
+      transparent 75%
+    );
+    filter: blur(2px);
+    transform: translate(-50%, -50%);
+    transition: width 180ms ease, height 180ms ease;
+  }
+
+  .magic-cursor-core {
+    position: absolute;
+    left: var(--cursor-x, -100px);
+    top: var(--cursor-y, -100px);
+    width: 7px;
+    height: 7px;
+    border: 1px solid rgba(237, 222, 255, 0.95);
+    border-radius: 50%;
+    background: #c5a4ff;
+    box-shadow: 0 0 10px rgba(197, 164, 255, 0.8);
+    transform: translate(-50%, -50%);
+    transition: width 180ms ease, height 180ms ease, border-radius 180ms ease;
+  }
+
+  .magic-cursor-hover .magic-cursor-glow {
+    width: 58px;
+    height: 58px;
+  }
+
+  .magic-cursor-hover .magic-cursor-core {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    background: rgba(197, 164, 255, 0.55);
+  }
+
+  .magic-cursor-sparkle {
+    position: fixed;
+    z-index: 9998;
+    pointer-events: none;
+    border-radius: 50%;
+    background: #e7d8ff;
+    box-shadow: 0 0 8px rgba(197, 164, 255, 0.9);
+    transform: translate(-50%, -50%);
+    animation: magic-sparkle-fade 650ms ease-out forwards;
+  }
+
+  @keyframes magic-sparkle-fade {
+    0% {
+      opacity: 0.95;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -65%) scale(0.15);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .magic-cursor-sparkle {
+      animation-duration: 250ms;
+    }
+
+    .magic-cursor-glow,
+    .magic-cursor-core {
+      transition: none;
+    }
+  }
+}
