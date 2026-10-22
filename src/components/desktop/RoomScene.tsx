@@ -40,6 +40,18 @@ export default function RoomScene({ onOpen }: RoomSceneProps) {
       {hotspot.label}
     </button>
   ))}
+  
+<div className="room-instruction">
+  <span className="instruction-indicator" />
+  <span>CLICK AN OBJECT TO EXPLORE</span>
+</div>
+
+<div className="room-roles" aria-label="Software developer, writer, artist">
+  <span>&gt; SOFTWARE DEVELOPER</span>
+  <span>WRITER</span>
+  <span>ARTIST</span>
+</div>
+
 </div>
 
     </section>

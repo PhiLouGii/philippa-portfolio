@@ -39,18 +39,10 @@ export default function Desktop() {
 
   return (
     <main className="portfolio-desktop">
-      <RoomScene onOpen={openSection} />
+  <div className="room-container">
+    <RoomScene onOpen={openSection} />
+  </div>
 
-      <div className="room-instruction">
-        <span className="instruction-indicator" />
-        <span>CLICK AN OBJECT TO EXPLORE</span>
-      </div>
-
-      <div className="room-roles" aria-label="Software developer, writer, artist">
-        <span>&gt; SOFTWARE DEVELOPER</span>
-        <span>WRITER</span>
-        <span>ARTIST</span>
-      </div>
 
       {activeWindow === 'about' && (
         <AboutWindow onClose={closeWindow} />

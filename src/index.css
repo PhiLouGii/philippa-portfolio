@@ -3499,16 +3499,47 @@ body {
   z-index: 10;
 }
 
+
+.room-instruction {
+  position: absolute;
+  left: 3%;
+  bottom: 4%;
+  z-index: 10;
+}
+
 .room-roles {
   position: absolute;
-  right: 2%;
+  right: 3%;
+  bottom: 4%;
+  z-index: 10;
+}
+
+
+
+.room-container {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.room-container .room-landing {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.room-container .room-roles,
+.room-container .room-instruction {
+  position: absolute;
   bottom: 2%;
   z-index: 10;
 }
 
-.room-instruction {
-  position: absolute;
+.room-container .room-instruction {
   left: 2%;
-  bottom: 2%;
-  z-index: 10;
+}
+
+.room-container .room-roles {
+  right: 2%;
 }
