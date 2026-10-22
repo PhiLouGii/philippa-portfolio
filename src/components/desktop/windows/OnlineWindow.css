@@ -1,0 +1,94 @@
+
+.online-content {
+  width: min(100%, 440px);
+  padding: 4px;
+}
+
+.online-intro {
+  margin: 0 0 18px;
+  color: #625c54;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.online-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.online-platform {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  border: 1px solid #ded8cd;
+  border-radius: 8px;
+  background: #faf8f2;
+  color: #302d29;
+  text-decoration: none;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.online-platform:not(.is-unavailable):hover {
+  background: #f0ebe0;
+  transform: translateY(-2px);
+}
+
+.online-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 7px;
+  background: #e8e1d5;
+  color: #302d29;
+  font-size: 24px;
+}
+
+.online-platform-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.online-platform-text strong {
+  font-size: 14px;
+}
+
+.online-platform-text small {
+  color: #777066;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.online-lettermark {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.devpost-mark {
+  font-size: 24px;
+  letter-spacing: 0;
+}
+
+.online-arrow {
+  color: #777066;
+  font-size: 19px;
+}
+
+.online-platform.is-unavailable {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.online-footer {
+  margin: 17px 0 0;
+  color: #82796e;
+  font-size: 11px;
+  text-align: center;
+}

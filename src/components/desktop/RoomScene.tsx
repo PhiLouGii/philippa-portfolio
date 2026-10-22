@@ -48,7 +48,7 @@ const hotspots = [
   },
   {
     label: 'Find me online',
-    target: 'socials',
+    target: 'online',
     className: 'hotspot-online',
     ariaLabel: 'Find me online',
   },
