@@ -62,8 +62,8 @@ export default function RoomScene({ onOpen }: RoomSceneProps) {
       aria-label="Explore my portfolio"
     >
       <img
-        src="/images/portfolio-room.jpg"
-        alt="A softly lit retro computer desk with a framed portrait, books, computer, game controllers, globe lamp and vintage telephone."
+        src="/images/portfolio-room.png"
+        alt="Philippa's cozy bedroom to showcase her corner of the internet."
         className="room-background"
       />
 
