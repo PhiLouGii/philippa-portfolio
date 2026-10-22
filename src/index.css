@@ -3084,3 +3084,156 @@ button:focus-visible {
   }
 }
 
+
+.cv-window {
+  width: min(520px, 100%);
+}
+
+.cv-window-body {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.cv-document {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid #e1dce5;
+  border-radius: 6px;
+  background: #fffefa;
+}
+
+.cv-document-icon {
+  position: relative;
+  display: grid;
+  width: 76px;
+  height: 88px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #d5c9e2;
+  border-radius: 5px;
+  background: #eee7f4;
+  color: #6d5b82;
+}
+
+.cv-document-icon span {
+  position: absolute;
+  right: -5px;
+  bottom: 8px;
+  padding: 3px 6px;
+  border: 1px solid #b7a6c9;
+  border-radius: 3px;
+  background: #81738f;
+  color: white;
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.cv-document-info h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.cv-document-info > p {
+  margin: 0 0 12px;
+  color: #716c75;
+  font-size: 13px;
+}
+
+.cv-document-format {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #81738f;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.cv-format-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9581ac;
+}
+
+.cv-window-description {
+  margin: 0 0 20px;
+  color: #716c75;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.cv-download-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 16px;
+  border: 1px solid #756286;
+  border-radius: 4px;
+  background: #81738f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.cv-download-button:hover {
+  background: #6d5b82;
+  transform: translateY(-1px);
+}
+
+.cv-download-button:focus-visible,
+.cv-preview-link:focus-visible {
+  outline: 2px solid #81738f;
+  outline-offset: 3px;
+}
+
+.cv-preview-link {
+  display: block;
+  margin-top: 14px;
+  color: #6d5b82;
+  font-size: 12px;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cv-window-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e5dfe8;
+  color: #8a818f;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 420px) {
+  .cv-document {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .cv-document-icon {
+    width: 60px;
+    height: 74px;
+  }
+
+  .cv-document-info h2 {
+    font-size: 17px;
+  }
+}
+
