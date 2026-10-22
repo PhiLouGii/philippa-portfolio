@@ -46,6 +46,7 @@ import ToolkitWindow from './windows/ToolkitWindow'
 import CVWindow from './windows/CVWindow'
 import WritingWindow from './windows/WritingWindow'
 import OnlineWindow from './windows/OnlineWindow'
+import ContactWindow from './windows/ContactWindow'
 import MenuBar from './MenuBar'
 import AppDock from './AppDock'
 
@@ -87,7 +88,8 @@ export default function Desktop() {
   target === 'skills' ||
   target === 'cv' ||
   target === 'writing' ||
-  target === 'online'
+  target === 'online' ||
+  target === 'contact'
 ) {
   setActiveWindow(target)
   return
@@ -178,6 +180,9 @@ export default function Desktop() {
             )}
             {activeWindow === 'online' && (
               <OnlineWindow onClose={() => setActiveWindow(null)} />
+            )}
+            {activeWindow === 'contact' && (
+              <ContactWindow onClose={() => setActiveWindow(null)} />
             )}
 
             <section className="portfolio-section studio-section" id="slicedbread-labs">
