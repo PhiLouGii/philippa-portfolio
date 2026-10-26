@@ -1,10 +1,5 @@
-
-import {
-  BookOpen,
-  Feather,
-  ArrowUpRight,
-  Clock3,
-} from 'lucide-react'
+import { useState } from 'react'
+import { BookOpen, Feather } from 'lucide-react'
 import PortfolioWindow from './PortfolioWindow'
 
 type WritingWindowProps = {
@@ -14,106 +9,142 @@ type WritingWindowProps = {
 const writingEntries = [
   {
     number: '01',
-    title: 'The Things We Leave Unsaid',
-    genre: 'LITERARY FICTION',
-    readingTime: '1 min read',
+    title: 'Out of Bounds',
+    genre: 'FICTION',
+    image: '/images/out-of-bounds.jpg',
     excerpt:
-      'Some silences are inherited. They settle into the spaces between family conversations, passed down so quietly that no one remembers who first decided the truth was better left untouched.',
+      'Add a brief synopsis of Out of Bounds here. Introduce the story, its characters, and the central idea without giving too much away.',
   },
   {
     number: '02',
-    title: 'A Map of Almost',
-    genre: 'CONTEMPORARY FICTION',
-    readingTime: '1 min read',
+    title: 'Beautiful Calamity',
+    genre: 'FICTION',
+    image: '/images/beautiful-calamity.jpg',
     excerpt:
-      'We had a talent for almost. Almost honest, almost brave, almost something worth writing home about. Looking back, I think we were both waiting for the other person to become a little less afraid.',
+      'Add a brief synopsis of Beautiful Calamity here. Give readers a glimpse of the story, its themes, and what makes it worth exploring.',
   },
   {
     number: '03',
-    title: 'On Becoming',
-    genre: 'REFLECTIVE PROSE',
-    readingTime: '1 min read',
+    title: 'Back to Black',
+    genre: 'PUBLISHED NOVEL',
+    image: '/images/back-to-black.jpg',
     excerpt:
-      'There is a version of yourself you meet only in retrospect. She is quieter than you expected, kinder than you remember, and somehow already knew that becoming was never meant to be a straight line.',
+      'Add a brief synopsis of Back to Black here. Introduce the novel and give readers a reason to discover your published work.',
   },
 ]
 
 export default function WritingWindow({ onClose }: WritingWindowProps) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const entry = writingEntries[activeIndex]
+
+  function showPrevious() {
+    setActiveIndex((current) =>
+      (current - 1 + writingEntries.length) % writingEntries.length
+    )
+  }
+
+  function showNext() {
+    setActiveIndex((current) =>
+      (current + 1) % writingEntries.length
+    )
+  }
+
   return (
     <PortfolioWindow
       title="The Writing Room"
       onClose={onClose}
       className="writing-window"
     >
-      <div className="writing-window-intro">
-        <div className="writing-window-icon">
-          <BookOpen size={30} strokeWidth={1.4} />
+      <div className="writing-interface">
+        <header className="writing-window-intro">
+          <div className="writing-window-icon">
+            <BookOpen size={28} strokeWidth={1.4} />
+          </div>
+
+          <p className="section-kicker">BEYOND THE KEYBOARD</p>
+          <h2>A world beyond code.</h2>
+
+          <p className="writing-window-description">
+            When I’m not building software or exploring new technologies,
+            I enjoy immersing myself in literature and creative writing.
+            Storytelling gives me another way to explore ideas, develop
+            characters, and express creativity beyond code.
+          </p>
+        </header>
+
+        <div className="writing-window-divider">
+          <span>MY WRITING</span>
+          <Feather size={15} />
         </div>
 
-        <p className="section-kicker">BEYOND THE KEYBOARD</p>
-        <h2>A world beyond code.</h2>
+        <section className="writing-book-viewer" aria-live="polite">
+          <div className="writing-viewer-topbar">
+            <span>BOOKSHELF.EXE</span>
+            <span>
+              BOOK {String(activeIndex + 1).padStart(2, '0')} /{' '}
+              {String(writingEntries.length).padStart(2, '0')}
+            </span>
+          </div>
 
-        <p className="writing-window-description">
-          When I’m not building software or exploring new technologies,
-          I enjoy immersing myself in literature and creative writing.
-          Storytelling gives me another way to explore ideas, develop
-          characters, and express creativity beyond code.
+          <div className="writing-book-content">
+            <div className="writing-book-cover">
+              <img
+                src={entry.image}
+                alt={`${entry.title} book cover`}
+              />
+            </div>
+
+            <div className="writing-book-details">
+              <p className="writing-book-number">
+                FILE / {entry.number}
+              </p>
+
+              <p className="writing-book-genre">{entry.genre}</p>
+
+              <h3>{entry.title}</h3>
+
+              <div className="writing-book-divider" />
+
+              <span className="writing-book-label">SYNOPSIS</span>
+
+              <p className="writing-book-excerpt">
+                {entry.excerpt}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <nav className="writing-carousel-controls" aria-label="Book carousel">
+          <button type="button" onClick={showPrevious}>
+            ← PREVIOUS
+          </button>
+
+          <div className="writing-carousel-indicators">
+            {writingEntries.map((item, index) => (
+              <button
+                key={item.number}
+                type="button"
+                className={index === activeIndex ? 'active' : ''}
+                aria-label={`Show ${item.title}`}
+                aria-current={index === activeIndex ? 'true' : undefined}
+                onClick={() => setActiveIndex(index)}
+              />
+            ))}
+          </div>
+
+          <button type="button" onClick={showNext}>
+            NEXT →
+          </button>
+        </nav>
+
+        <p className="writing-navigation-hint">
+          TURN THE PAGE TO EXPLORE
+        </p>
+
+        <p className="writing-window-footer">
+          STORIES, THOUGHTS &amp; OTHER LITTLE WORLDS
         </p>
       </div>
-
-      <div className="writing-window-divider">
-        <span>SELECTED EXCERPTS</span>
-        <Feather size={15} />
-      </div>
-
-      <div className="writing-entries">
-        {writingEntries.map((entry) => (
-          <article className="writing-entry" key={entry.number}>
-            <div className="writing-entry-top">
-              <span className="writing-entry-number">{entry.number}</span>
-              <span className="writing-entry-genre">{entry.genre}</span>
-            </div>
-
-            <h3>{entry.title}</h3>
-
-            <p className="writing-entry-excerpt">
-              “{entry.excerpt}”
-            </p>
-
-            <div className="writing-entry-footer">
-              <span>
-                <Clock3 size={12} />
-                {entry.readingTime}
-              </span>
-              <span className="writing-entry-preview">PREVIEW</span>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <div className="writing-window-cta">
-        <div>
-          <h3>There’s more to the story.</h3>
-          <p>
-            The writing corner is taking shape. More stories and longer
-            reads will find their home here soon.
-          </p>
-        </div>
-
-        <a
-          href="#"
-          className="writing-blog-link"
-          aria-disabled="true"
-          onClick={(event) => event.preventDefault()}
-        >
-          Blog coming soon
-          <ArrowUpRight size={15} />
-        </a>
-      </div>
-
-      <p className="writing-window-footer">
-        STORIES, THOUGHTS &amp; OTHER LITTLE WORLDS
-      </p>
     </PortfolioWindow>
   )
 }
