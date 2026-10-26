@@ -13,7 +13,7 @@ const writingEntries = [
     genre: 'FICTION',
     image: '/images/out-of-bounds.jpg',
     excerpt:
-      'At Calder University Anna Graham arrives ready to embrace a new chapter, holding tightly to her faither, her values, and the future she\'s always imagined for herself. The last thing she expects is to share a room with Jac Morgan, a bold unapologetic athlete and a habit of pushing Anna far beyond her comfort zone. A sapphic, enemies-to-lovers-esque slow burn, their rocky roomate dynamic gradually giving way to unexpected friendship, complicated feelings, and a journey of love, identity, and self-discovery.',
+      'At Calder University Anna Graham arrives ready to embrace a new chapter, holding tightly to her faith, her values, and the future she\'s always imagined for herself. The last thing she expects is to share a room with Jac Morgan, a bold unapologetic athlete and a habit of pushing Anna far beyond her comfort zone. A sapphic, enemies-to-lovers-esque slow burn, their rocky roomate dynamic gradually giving way to unexpected friendship, complicated feelings, and a journey of love, identity, and self-discovery.',
   },
   {
     number: '02',
@@ -29,7 +29,7 @@ const writingEntries = [
     genre: 'PUBLISHED NOVEL',
     image: '/images/back-to-black.jpg',
     excerpt:
-      'Add a brief synopsis of Back to Black here. Introduce the novel and give readers a reason to discover your published work.',
+      'A compelling drama that explores the journey of a young woman, Charlotte, who comes from a broken family and has built impenetrable trust walls around her heart. A gripping tale of one woman\'s journey through love, betrayal, and heartbreak as she strives to heal from the wounds of her past. It explores themes of resilience, vulnerability, and the complexities of trust in the face of emotional trauma.',
   },
 ]
 
