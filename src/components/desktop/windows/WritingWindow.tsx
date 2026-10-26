@@ -13,7 +13,7 @@ const writingEntries = [
     genre: 'FICTION',
     image: '/images/out-of-bounds.jpg',
     excerpt:
-      'Add a brief synopsis of Out of Bounds here. Introduce the story, its characters, and the central idea without giving too much away.',
+      'At Calder University Anna Graham arrives ready to embrace a new chapter, holding tightly to her faither, her values, and the future she\'s always imagined for herself. The last thing she expects is to share a room with Jac Morgan, a bold unapologetic athlete and a habit of pushing Anna far beyond her comfort zone. A sapphic, enemies-to-lovers-esque slow burn, their rocky roomate dynamic gradually giving way to unexpected friendship, complicated feelings, and a journey of love, identity, and self-discovery.',
   },
   {
     number: '02',
@@ -21,7 +21,7 @@ const writingEntries = [
     genre: 'FICTION',
     image: '/images/beautiful-calamity.jpg',
     excerpt:
-      'Add a brief synopsis of Beautiful Calamity here. Give readers a glimpse of the story, its themes, and what makes it worth exploring.',
+      'On the night of her engagement party, Cassandra\'s world unravels in a series of small disasters - broken zippers, cold showers, and a crowd that makes her feel like an outsider. But when her fiance\'s ex-wife unexpecdetedly appears and a moment of comfort turns into a scandal, Cassandra\'s perfect evening collapses into chaos.',
   },
   {
     number: '03',
