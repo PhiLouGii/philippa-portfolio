@@ -16,6 +16,8 @@ const projects = [
       'A music recognition game where players identify songs as quickly as possible. Features guess the artist, album, play by artist, genre and decade.',
     technologies: ['React', 'TypeScript', 'Firebase'],
     github: 'https://github.com/PhiLouGii/now-playing',
+    live: 'https://now-playing-2lw.pages.dev/',
+    image: '/images/now-playing.jpg',
   },
   {
     name: 'Grandma Mode',

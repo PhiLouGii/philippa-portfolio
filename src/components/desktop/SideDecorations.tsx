@@ -29,7 +29,7 @@ export default function SideDecorations() {
           <span className="system-value">ONLINE</span>
 
           <span className="system-label">CURRENT PROJECT</span>
-          <span className="system-value">NOW PLAYING - Music Guessing Game</span>
+          <span className="system-value">GATHER. - a collaborative outing-planning app</span>
 
           <span className="system-label">SPECIALTY</span>
           <span className="system-value">BUILDING THINGS</span>
