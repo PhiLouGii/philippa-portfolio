@@ -579,9 +579,13 @@
   transition: transform 0.2s;
 }
 
-.project-details[open] summary span,
-.writing-details[open] summary span {
+.project-details[open] summary span {
   transform: rotate(45deg);
+}
+
+/* Keep the story arrow completely still */
+.writing-details[open] .writing-read-icon {
+  transform: none !important;
 }
 
 .project-details-content {
@@ -1527,4 +1531,670 @@ body,
   .classic-page .toolkit-chip {
     font-size: 9px;
   }
+}
+
+/* =========================================================
+   WRITING — literary magazine spread
+   ========================================================= */
+
+.classic-page .writing-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  padding-bottom: 24px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.classic-page .writing-masthead h2,
+.classic-page .online-heading h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin: 0;
+}
+
+.classic-page .writing-masthead h2 em,
+.classic-page .online-heading h2 em {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.classic-page .writing-edition {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: right;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.classic-page .writing-edition strong {
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+
+.classic-page .writing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 38px);
+  align-items: start;
+}
+
+.classic-page .writing-card {
+  min-width: 0;
+}
+
+.classic-page .writing-image {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  margin-bottom: 17px;
+  padding: 0;
+}
+
+.classic-page .writing-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.classic-page .writing-card:hover .writing-image img {
+  transform: scale(1.035);
+}
+
+.classic-page .writing-number {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 10px "DM Mono", monospace;
+}
+
+.classic-page .writing-cover-label {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 8px;
+  background: rgba(242, 238, 229, 0.9);
+  color: var(--ink);
+  font: 8px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+}
+
+.classic-page .writing-card-info {
+  padding: 0 2px;
+}
+
+.classic-page .writing-card .project-meta {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.classic-page .writing-card h3 {
+  font-size: clamp(22px, 2.2vw, 29px);
+  margin-bottom: 7px;
+}
+
+.classic-page .writing-hook {
+  min-height: 42px;
+  color: var(--muted);
+  font-family: "Monospace", monospace;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 15px;
+}
+
+.classic-page .writing-details {
+  border-top: 1px solid var(--line);
+  margin-top: 0;
+}
+
+.classic-page .writing-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.classic-page .writing-read-icon {
+  color: var(--accent);
+  font-size: 17px;
+  transition: transform 0.2s;
+}
+
+
+.classic-page .writing-details > p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+  padding: 0 0 15px;
+  margin: 0;
+}
+
+.classic-page .writing-colophon {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--ink);
+  margin-top: 34px;
+  padding-top: 13px;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+
+/* =========================================================
+   CV — editorial feature / document cover
+   ========================================================= */
+
+.classic-page .cv-section {
+  padding-top: 0;
+  padding-bottom: 0;
+  background: var(--accent);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.classic-page .cv-panel {
+  min-height: 360px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 35px;
+  align-items: center;
+  padding: 65px 0;
+  overflow: hidden;
+}
+
+.classic-page .cv-index {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid rgba(242, 238, 229, 0.35);
+  padding-right: 20px;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.1em;
+  color: rgba(242, 238, 229, 0.75);
+}
+
+.classic-page .cv-index span:first-child {
+  font-family: "Playfair Display", serif;
+  font-size: 40px;
+  color: var(--paper);
+}
+
+.classic-page .cv-main {
+  position: relative;
+  z-index: 1;
+}
+
+.classic-page .cv-main .eyebrow {
+  color: rgba(242, 238, 229, 0.75);
+}
+
+.classic-page .cv-main h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(48px, 6.5vw, 82px);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  margin: 0;
+  color: var(--paper);
+}
+
+.classic-page .cv-main h2 em {
+  color: #ead4c9;
+  font-weight: 500;
+}
+
+.classic-page .cv-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 30px;
+  max-width: 760px;
+}
+
+.classic-page .cv-bottom > p {
+  max-width: 280px;
+  color: rgba(242, 238, 229, 0.82);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.classic-page .cv-open-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 220px;
+  padding: 13px 15px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--paper);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.classic-page .cv-open-link:hover {
+  background: var(--paper-deep);
+  transform: translateY(-3px);
+}
+
+.classic-page .cv-file-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 45px;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font: 10px "DM Mono", monospace;
+}
+
+.classic-page .cv-link-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.classic-page .cv-link-text strong {
+  font: 11px "DM Mono", monospace;
+  letter-spacing: 0.05em;
+}
+
+.classic-page .cv-link-text small {
+  font: 8px "DM Mono", monospace;
+  color: var(--muted);
+}
+
+.classic-page .cv-arrow {
+  margin-left: auto;
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.classic-page .cv-watermark {
+  position: absolute;
+  right: -15px;
+  bottom: -95px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(180px, 27vw, 360px);
+  line-height: 1;
+  letter-spacing: -0.1em;
+  color: rgba(242, 238, 229, 0.07);
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   ONLINE — icon-led link directory
+   ========================================================= */
+
+.classic-page .online-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.classic-page .online-aside {
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  padding-bottom: 5px;
+  text-align: right;
+}
+
+.classic-page .online-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.classic-page .online-card {
+  min-width: 0;
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.25s;
+}
+
+.classic-page a.online-card:hover {
+  background: var(--paper-deep);
+}
+
+.classic-page .online-icon {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.classic-page .online-card:hover .online-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.classic-page .linkedin-icon {
+  font-family: "DM Sans", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.classic-page .online-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.classic-page .online-card-copy strong {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.classic-page .online-card-copy small {
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.classic-page .online-arrow {
+  margin-left: auto;
+  font-size: 20px;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+
+.classic-page .online-card:hover .online-arrow {
+  transform: translate(3px, -3px);
+}
+
+.classic-page .online-card-disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.classic-page .online-status {
+  margin-left: auto;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 6px 7px;
+}
+
+
+/* =========================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .classic-page .writing-masthead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .classic-page .writing-edition {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .classic-page .writing-edition strong {
+    font-size: 19px;
+  }
+
+  .classic-page .writing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+
+  .classic-page .writing-card h3 {
+    font-size: 21px;
+  }
+
+  .classic-page .writing-hook {
+    font-size: 14px;
+    min-height: 0;
+  }
+
+  .classic-page .writing-colophon {
+    font-size: 8px;
+  }
+
+  .classic-page .cv-panel {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 42px 0;
+  }
+
+  .classic-page .cv-index {
+    flex-direction: row;
+    align-items: center;
+    border-right: 0;
+    border-bottom: 1px solid rgba(242, 238, 229, 0.35);
+    padding: 0 0 12px;
+  }
+
+  .classic-page .cv-index span:first-child {
+    font-size: 25px;
+  }
+
+  .classic-page .cv-main h2 {
+    font-size: clamp(43px, 11vw, 62px);
+  }
+
+  .classic-page .cv-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .classic-page .cv-open-link {
+    width: 100%;
+  }
+
+  .classic-page .cv-watermark {
+    font-size: 200px;
+    bottom: -45px;
+  }
+
+  .classic-page .online-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .classic-page .online-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .classic-page .online-card {
+    min-height: 88px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 390px) {
+  .classic-page .writing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .classic-page .writing-image img {
+    aspect-ratio: 3 / 3.5;
+  }
+}
+
+/* Remove rotation and movement from story interactions */
+.writing-section .writing-card,
+.writing-section .writing-card:hover,
+.writing-section .writing-card:focus-within,
+.writing-section .writing-cover,
+.writing-section .writing-cover:hover,
+.writing-section details,
+.writing-section details[open],
+.writing-section summary,
+.writing-section summary:hover,
+.writing-section summary:focus {
+  transform: none !important;
+  rotate: none !important;
+}
+
+.writing-section .writing-cover,
+.writing-section .writing-card {
+  transition-property: box-shadow, border-color, background-color !important;
+}
+
+.writing-section summary {
+  cursor: pointer;
+}
+
+.writing-section summary::marker {
+  content: "";
+}
+
+.online-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.online-link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.online-link:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+
+.online-link > svg,
+.platform-mark {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.online-link > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.online-link strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.online-link small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.online-arrow,
+.online-status {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+}
+
+.online-link:hover {
+  background: var(--paper-deep);
+}
+
+.platform-mark {
+  display: grid;
+  place-items: center;
+  font-family: "DM Mono", monospace;
+  font-weight: 700;
+}
+
+.itch-mark {
+  font-size: 13px;
+  letter-spacing: -1px;
+}
+
+.devpost-mark {
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .online-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .online-link:nth-child(odd) {
+    border-right: 0;
+  }
+}
+
+.brand-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.online-link {
+  cursor: pointer;
+}
+
+.online-link.coming-soon {
+  cursor: default;
+}
+
+.online-link.coming-soon:hover {
+  background: transparent;
 }

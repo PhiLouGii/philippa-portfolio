@@ -1,10 +1,70 @@
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import "./ClassicView.css";
 
 type ClassicViewProps = {
   onOpenDesktop: () => void;
 };
+
+type BrandIconProps = {
+  platform: "github" | "linkedin" | "itch" | "devpost";
+};
+
+function BrandIcon({ platform }: BrandIconProps) {
+  if (platform === "github") {
+    return (
+      <svg viewBox="0 0 24 24" className="brand-icon" aria-label="GitHub" role="img">
+        <path
+          fill="currentColor"
+          d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.1 3.9 1.53.1-.7.39-1.17.71-1.44-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"
+        />
+      </svg>
+    );
+  }
+
+  if (platform === "linkedin") {
+    return (
+      <svg viewBox="0 0 24 24" className="brand-icon" aria-label="LinkedIn" role="img">
+        <path
+          fill="currentColor"
+          d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.46H4.98V9h2.95v9.46ZM6.46 7.71a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12 10.75h-2.95v-4.6c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.19-1.77 2.43v4.68H9.26V9h2.83v1.29h.04c.39-.74 1.36-1.53 2.8-1.53 2.99 0 3.54 1.97 3.54 4.53v5.17Z"
+        />
+      </svg>
+    );
+  }
+
+  if (platform === "itch") {
+    return (
+      <svg viewBox="0 0 24 24" className="brand-icon" aria-label="itch.io" role="img">
+        <rect x="2" y="4" width="20" height="16" rx="3" fill="currentColor" />
+        <text
+          x="12"
+          y="15"
+          textAnchor="middle"
+          fontSize="8"
+          fontWeight="bold"
+          fill="var(--paper)"
+        >
+          itch
+        </text>
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" className="brand-icon" aria-label="Devpost" role="img">
+      <path
+        fill="currentColor"
+        d="M12 1.5 22 7v10l-10 5.5L2 17V7l10-5.5Zm0 3.1L5.1 8.4v7.2l6.9 3.8 6.9-3.8V8.4L12 4.6Z"
+      />
+      <path
+        fill="currentColor"
+        d="M9 8h3.4a4 4 0 1 1 0 8H9V8Zm2.5 2.2v3.6h.9a1.8 1.8 0 0 0 0-3.6h-.9Z"
+      />
+    </svg>
+  );
+}
 
 const projects = [
   {
@@ -102,14 +162,16 @@ const toolkit = [
 const writing = [
   {
     name: "Out of Bounds",
-    category: "FICTION",
+    category: "CAMPUS ROMANCE",
+    hook: "Two roommates. Two very different worlds.",
     image: "/images/out-of-bounds.jpg",
     description:
       "At Calder University, Anna Graham arrives ready to embrace a new chapter, holding tightly to her faith, values, and the future she imagined. Sharing a room with Jac Morgan, a bold and unapologetic athlete, pushes Anna beyond her comfort zone. Their rocky roommate dynamic shifts into friendship and complicated feelings, leading to a journey of love, identity, and self-discovery.",
   },
   {
     name: "Beautiful Calamity",
-    category: "FICTION",
+    category: "ROMANTIC COMEDY",
+    hook: "One engagement party. A spectacular unravelling.",
     image: "/images/beautiful-calamity.jpg",
     description:
       "On her engagement party night, Cassandra’s world unravels through a series of small disasters. Her fiancé’s ex-wife appears, a moment of comfort turns into scandal, and the perfect evening collapses into chaos.",
@@ -117,6 +179,7 @@ const writing = [
   {
     name: "Back to Black",
     category: "PUBLISHED NOVEL",
+    hook: "Some hearts have to break before they can open.",
     image: "/images/back-to-black.jpg",
     description:
       "Charlotte comes from a broken family and has built walls around her heart. Through love, betrayal, heartbreak, and healing, she learns about resilience, vulnerability, and trust.",
@@ -240,8 +303,6 @@ export default function ClassicView({
             <span>FIG. 01 — THE DEVELOPER</span>
             <span>ALWAYS IN PROGRESS</span>
           </div>
-
-          
 
           <div className="hero-sticker">
             CODE
@@ -449,7 +510,7 @@ export default function ClassicView({
         </div>
 
         <div className="toolkit-list">
-          {toolkit.map((group, index) => (
+          {toolkit.map((group) => (
             <details className="toolkit-item" key={group.title}>
               <summary>
                 <span className="toolkit-number">
@@ -499,95 +560,109 @@ export default function ClassicView({
         className="classic-section writing-section"
         id="writing"
       >
-        <div className="section-heading">
-          <p className="eyebrow">05 / STORIES & WORDS</p>
-          <h2>
-            Worlds beyond
-            <br />
-            <em>the screen.</em>
-          </h2>
-        </div>
+        <div className="writing-masthead">
+          <div>
+            <p className="eyebrow">05 / THE WRITER'S ROOM</p>
+            <h2>
+              Fiction, <em>with feeling.</em>
+            </h2>
+          </div>
 
-        <div className="writing-intro">
-          <p className="writing-lead">
-            When I’m not coding or programming, I enjoy diving into
-            a world of fictional writing.
-          </p>
-
-          <p>
-            I love creating characters with complicated hearts,
-            weaving stories around unexpected moments, and building
-            fictional worlds that feel just as alive as the real one.
-            From romance and self-discovery to chaos and heartbreak,
-            storytelling is another way I bring my imagination to life.
-          </p>
-
-          <span className="writing-signature">
-            Turns out, I have quite a few stories to tell. ✳
-          </span>
+          <div className="writing-edition">
+            <span>THE STORY COLLECTION</span>
+            <strong>VOL. 01</strong>
+            <span>THREE WORLDS. THREE STORIES.</span>
+          </div>
         </div>
 
         <div className="writing-grid">
           {writing.map((entry, index) => (
-            <article
-              className="writing-card"
-              key={entry.name}
-            >
+            <article className="writing-card" key={entry.name}>
               <div className="writing-image">
                 <img
                   src={entry.image}
-                  alt={`${entry.name} cover`}
+                  alt={`${entry.name} book cover`}
                 />
 
                 <span className="writing-number">
                   0{index + 1}
                 </span>
+
+                <span className="writing-cover-label">
+                  PHILIPPA GIIBWA
+                </span>
               </div>
 
-              <p className="project-meta">
-                {entry.category}
-              </p>
+              <div className="writing-card-info">
+                <p className="project-meta">
+                  {entry.category}
+                </p>
 
-              <h3>{entry.name}</h3>
+                <h3>{entry.name}</h3>
 
-              <details className="writing-details">
-                <summary>
-                  READ THE BLURB <span>＋</span>
-                </summary>
+                <p className="writing-hook">{entry.hook}</p>
 
-                <p>{entry.description}</p>
-              </details>
+                <details className="writing-details">
+                  <summary>
+                    <span>DISCOVER THE STORY</span>
+                    <span className="writing-read-icon">↗</span>
+                  </summary>
+
+                  <p>{entry.description}</p>
+                </details>
+              </div>
             </article>
           ))}
+        </div>
+
+        <div className="writing-colophon">
+          <span>✳ FICTION / IMAGINATION / EVERYTHING IN BETWEEN</span>
+          <span>MORE STORIES IN THE MAKING</span>
         </div>
       </section>
 
       {/* CV */}
       <section className="classic-section cv-section" id="cv">
         <div className="cv-panel">
-          <div>
-            <p className="eyebrow">06 / THE FORMALITIES</p>
-
-            <h2>
-              Want the
-              <br />
-              <em>full picture?</em>
-            </h2>
-
-            <p>
-              A little more about my experience, education,
-              and professional background.
-            </p>
+          <div className="cv-index">
+            <span>06</span>
+            <span>THE PROFESSIONAL FILE</span>
           </div>
 
-          <a
-            className="button-primary"
-            href="/files/cv.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
-            VIEW MY CV ↗
-          </a>
+          <div className="cv-main">
+            <p className="eyebrow">BEYOND THE PORTFOLIO</p>
+
+            <h2>
+              The work
+              <br />
+              <em>behind the work.</em>
+            </h2>
+
+            <div className="cv-bottom">
+              <p>
+                Education, experience, skills and the journey so far.
+                All in one place.
+              </p>
+
+              <a
+                className="cv-open-link"
+                href="/files/cv.pdf"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="cv-file-icon">PDF</span>
+
+                <span className="cv-link-text">
+                  <strong>OPEN MY CV</strong>
+                  <small>VIEW DOCUMENT ↗</small>
+                </span>
+
+                <span className="cv-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="cv-watermark">CV.</div>
         </div>
       </section>
 
@@ -596,42 +671,56 @@ export default function ClassicView({
         className="classic-section online-section"
         id="online"
       >
-        <div className="section-heading">
-          <p className="eyebrow">07 / FIND ME ONLINE</p>
-          <h2>
-            Elsewhere
-            <br />
-            <em>on the internet.</em>
-          </h2>
+        <div className="online-heading">
+          <span className="eyebrow">ELSEWHERE ON THE INTERNET</span>
+          <h2>Find me online.</h2>
         </div>
 
-        <div className="online-links">
+        <div className="online-grid">
           <a
             href="https://github.com/PhiLouGii"
             target="_blank"
             rel="noreferrer"
+            className="online-link"
           >
-            <span>GitHub</span>
-            <span>CODE & PROJECTS ↗</span>
+            <BrandIcon platform="github" />
+            <span>
+              <strong>GitHub</strong>
+              <small>Code, projects & experiments</small>
+            </span>
+            <span className="online-arrow">↗</span>
           </a>
 
           <a
             href="https://www.linkedin.com/in/philippa-giibwa-38886824a"
             target="_blank"
             rel="noreferrer"
+            className="online-link"
           >
-            <span>LinkedIn</span>
-            <span>PROFESSIONAL PROFILE ↗</span>
+            <BrandIcon platform="linkedin" />
+            <span>
+              <strong>LinkedIn</strong>
+              <small>Professional profile</small>
+            </span>
+            <span className="online-arrow">↗</span>
           </a>
 
-          <div className="online-coming-soon">
-            <span>itch.io</span>
-            <span>COMING SOON</span>
+          <div className="online-link coming-soon">
+            <BrandIcon platform="itch" />
+            <span>
+              <strong>itch.io</strong>
+              <small>Games & interactive projects</small>
+            </span>
+            <span className="online-status">SOON</span>
           </div>
 
-          <div className="online-coming-soon">
-            <span>Devpost</span>
-            <span>COMING SOON</span>
+          <div className="online-link coming-soon">
+            <BrandIcon platform="devpost" />
+            <span>
+              <strong>Devpost</strong>
+              <small>Hackathons & builds</small>
+            </span>
+            <span className="online-status">SOON</span>
           </div>
         </div>
       </section>
