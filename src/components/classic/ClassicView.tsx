@@ -64,21 +64,21 @@ const studioGames = [
 const toolkit = [
   {
     title: "LANGUAGES",
-    subtitle: "My vocabulary",
+    subtitle: "LANGUAGES",
     items: ["TypeScript", "JavaScript", "Dart", "Python"],
     note: "The languages I use to turn ideas into something real.",
     decoration: "01",
   },
   {
     title: "FRONTEND & MOBILE",
-    subtitle: "The front of the house",
+    subtitle: "FRONTEND & MOBILE",
     items: ["React", "HTML5", "CSS", "Flutter"],
     note: "Where the user meets the product. I love making this part thoughtful.",
     decoration: "02",
   },
   {
     title: "BACKEND & DATA",
-    subtitle: "Behind the scenes",
+    subtitle: "BACKEND & DATA",
     items: [
       "Node.js",
       "Express",
@@ -92,7 +92,7 @@ const toolkit = [
   },
   {
     title: "TOOLS & PLATFORMS",
-    subtitle: "My creative desk",
+    subtitle: "TOOLS & PLATFORMS",
     items: ["Git", "GitHub", "Unity", "Figma", "itch.io"],
     note: "A mix of tools for building, designing, and experimenting.",
     decoration: "04",
@@ -185,7 +185,7 @@ export default function ClassicView({
           type="button"
           onClick={onOpenDesktop}
         >
-          OPEN DESKTOP ↗
+          OPEN ROOM EXPRIENCE ↗
         </button>
       </header>
 
@@ -461,7 +461,7 @@ export default function ClassicView({
                 </span>
 
                 <span className="toolkit-count">
-                  {group.items.length} little tools
+                  {group.items.length} tools
                 </span>
 
                 <span className="toolkit-toggle">＋</span>
