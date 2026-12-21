@@ -1,3 +1,4 @@
+
 import { FormEvent, useState } from "react";
 import "./ClassicView.css";
 
@@ -10,33 +11,36 @@ const projects = [
     name: "Now Playing",
     type: "PERSONAL PROJECT · 2026",
     description:
-      "A music recognition game where players identify songs as quickly as possible. Explore guessing the artist, album, genre, and decade.",
+      "You heard it. Now prove it. A music recognition game where players test their ears, identify songs, and explore music across artists, albums, genres, and decades.",
     stack: ["React", "TypeScript", "Firebase"],
     image: "/images/now-playing.jpg",
     github: "https://github.com/PhiLouGii/now-playing",
     live: "https://now-playing-2lw.pages.dev/",
+    note: "A little game for people who know their music.",
   },
   {
     name: "Grandma Mode",
     type: "HACKATHON PROJECT · 2026",
     description:
-      "A browser extension powered by Gemini 2.0 Flash. It understands webpages, gives clear spoken instructions, detects scams, and can complete tasks automatically.",
+      "The internet can be overwhelming. Grandma Mode makes it friendlier through spoken instructions, webpage understanding, scam detection, and task assistance.",
     stack: ["HTML", "TypeScript", "CSS", "Gemini 2.0"],
     image: "/images/grandma-mode.png",
     github:
       "https://github.com/PhiLouGii/Gemini-Live-Agent-Challenge",
     live: "https://grandma-mode.netlify.app",
+    note: "Technology should feel helpful, not intimidating.",
   },
   {
     name: "Junk & Gems Lesotho",
     type: "CAPSTONE PROJECT · 2025",
     description:
-      "A cross-platform mobile app connecting waste donors, artisans, and creators in Lesotho. It encourages upcycling and sustainable entrepreneurship by turning waste into valuable products.",
+      "A cross-platform platform connecting waste donors, artisans, and creators in Lesotho. An idea built around giving discarded materials a second life.",
     stack: ["Flutter", "React", "Node.js", "PostgreSQL"],
     image: "/images/junk-and-gems.png",
     github:
       "https://github.com/PhiLouGii/junk_and_gems_capstone",
     live: "https://junk-and-gems-web.vercel.app",
+    note: "A little creativity can turn waste into opportunity.",
   },
 ];
 
@@ -60,14 +64,21 @@ const studioGames = [
 const toolkit = [
   {
     title: "LANGUAGES",
+    subtitle: "My vocabulary",
     items: ["TypeScript", "JavaScript", "Dart", "Python"],
+    note: "The languages I use to turn ideas into something real.",
+    decoration: "01",
   },
   {
     title: "FRONTEND & MOBILE",
+    subtitle: "The front of the house",
     items: ["React", "HTML5", "CSS", "Flutter"],
+    note: "Where the user meets the product. I love making this part thoughtful.",
+    decoration: "02",
   },
   {
     title: "BACKEND & DATA",
+    subtitle: "Behind the scenes",
     items: [
       "Node.js",
       "Express",
@@ -76,10 +87,15 @@ const toolkit = [
       "MongoDB",
       "Cloudinary",
     ],
+    note: "The invisible systems that help everything work together.",
+    decoration: "03",
   },
   {
     title: "TOOLS & PLATFORMS",
+    subtitle: "My creative desk",
     items: ["Git", "GitHub", "Unity", "Figma", "itch.io"],
+    note: "A mix of tools for building, designing, and experimenting.",
+    decoration: "04",
   },
 ];
 
@@ -157,10 +173,10 @@ export default function ClassicView({
 
         <nav className="classic-nav">
           <a href="#about">About</a>
-          <a href="#projects">Projects</a>
+          <a href="#projects">Work</a>
           <a href="#studio">Studio</a>
           <a href="#toolkit">Toolkit</a>
-          <a href="#writing">Writing</a>
+          <a href="#writing">Stories</a>
           <a href="#contact">Contact</a>
         </nav>
 
@@ -205,13 +221,18 @@ export default function ClassicView({
               GET IN TOUCH ↗
             </a>
           </div>
+
+          <div className="hero-mini-note">
+            <span>✳</span>
+            A developer with a creative streak.
+          </div>
         </div>
 
         <div className="hero-image-wrap">
           <div className="image-frame">
             <img
-              src="/images/profile.jpg"
-              alt="Philippa's profile"
+              src="/images/profile-real.jpg"
+              alt="Philippa Giibwa"
             />
           </div>
 
@@ -219,6 +240,8 @@ export default function ClassicView({
             <span>FIG. 01 — THE DEVELOPER</span>
             <span>ALWAYS IN PROGRESS</span>
           </div>
+
+          
 
           <div className="hero-sticker">
             CODE
@@ -256,13 +279,14 @@ export default function ClassicView({
           <p>
             I specialise in full-stack and mobile app development,
             and I’m currently exploring game development. I enjoy
-            working with UI/UX design to create functional products
-            with strong aesthetics, and solving problems in
-            practical, engaging ways.
+            creating functional products with strong aesthetics,
+            thoughtful UI/UX, and practical solutions.
           </p>
 
-          <p>
-            Software engineer by training. Game developer at heart.
+          <p className="about-signature">
+            Software engineer by training.
+            <br />
+            Game developer at heart.
           </p>
         </div>
       </section>
@@ -275,10 +299,13 @@ export default function ClassicView({
         <div className="section-heading">
           <p className="eyebrow">02 / SELECTED WORK</p>
           <h2>
-            Things I've
+            A few things
             <br />
-            <em>made.</em>
+            <em>I've brought to life.</em>
           </h2>
+          <p className="section-caption">
+            A small collection of ideas, experiments, and products.
+          </p>
         </div>
 
         <div className="project-grid">
@@ -289,6 +316,7 @@ export default function ClassicView({
                   src={project.image}
                   alt={`${project.name} project preview`}
                 />
+
                 <span className="project-number">
                   0{index + 1}
                 </span>
@@ -300,31 +328,43 @@ export default function ClassicView({
 
               <p>{project.description}</p>
 
-              <div className="tag-list">
-                {project.stack.map((item) => (
-                  <span className="tag" key={item}>
-                    {item}
-                  </span>
-                ))}
-              </div>
+              <p className="project-note">
+                <span>✳</span> {project.note}
+              </p>
 
-              <div className="project-links">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  SOURCE ↗
-                </a>
+              <details className="project-details">
+                <summary>
+                  EXPLORE PROJECT <span>＋</span>
+                </summary>
 
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  LIVE PROJECT ↗
-                </a>
-              </div>
+                <div className="project-details-content">
+                  <div className="tag-list">
+                    {project.stack.map((item) => (
+                      <span className="tag" key={item}>
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="project-links">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      SOURCE ↗
+                    </a>
+
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      LIVE PROJECT ↗
+                    </a>
+                  </div>
+                </div>
+              </details>
             </article>
           ))}
         </div>
@@ -391,32 +431,66 @@ export default function ClassicView({
         className="classic-section toolkit-section"
         id="toolkit"
       >
-        <div className="section-heading">
-          <p className="eyebrow">04 / MY TOOLKIT</p>
-          <h2>
-            Tools of
-            <br />
-            <em>the trade.</em>
-          </h2>
+        <div className="toolkit-intro">
+          <div>
+            <p className="eyebrow">04 / MY CREATIVE DESK</p>
+            <h2>
+              A little bit
+              <br />
+              <em>of everything.</em>
+            </h2>
+          </div>
+
+          <p>
+            Every idea needs its own set of tools. Here are a few
+            of the things I reach for when building, designing,
+            and bringing ideas to life.
+          </p>
         </div>
 
-        <div className="toolkit-grid">
-          {toolkit.map((group) => (
-            <article
-              className="toolkit-card"
-              key={group.title}
-            >
-              <p className="project-meta">{group.title}</p>
+        <div className="toolkit-list">
+          {toolkit.map((group, index) => (
+            <details className="toolkit-item" key={group.title}>
+              <summary>
+                <span className="toolkit-number">
+                  {group.decoration}
+                </span>
 
-              <div className="tag-list">
-                {group.items.map((item) => (
-                  <span className="tag" key={item}>
-                    {item}
-                  </span>
-                ))}
+                <span className="toolkit-category">
+                  {group.subtitle}
+                </span>
+
+                <span className="toolkit-count">
+                  {group.items.length} little tools
+                </span>
+
+                <span className="toolkit-toggle">＋</span>
+              </summary>
+
+              <div className="toolkit-item-content">
+                <p>{group.note}</p>
+
+                <div className="toolkit-tags">
+                  {group.items.map((item, itemIndex) => (
+                    <span
+                      className="toolkit-chip"
+                      key={item}
+                      style={{
+                        transform: `rotate(${itemIndex % 2 === 0 ? "-1deg" : "1deg"})`,
+                      }}
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </article>
+            </details>
           ))}
+        </div>
+
+        <div className="toolkit-footnote">
+          <span>✳</span>
+          Always learning. Always experimenting.
         </div>
       </section>
 
@@ -434,8 +508,27 @@ export default function ClassicView({
           </h2>
         </div>
 
+        <div className="writing-intro">
+          <p className="writing-lead">
+            When I’m not coding or programming, I enjoy diving into
+            a world of fictional writing.
+          </p>
+
+          <p>
+            I love creating characters with complicated hearts,
+            weaving stories around unexpected moments, and building
+            fictional worlds that feel just as alive as the real one.
+            From romance and self-discovery to chaos and heartbreak,
+            storytelling is another way I bring my imagination to life.
+          </p>
+
+          <span className="writing-signature">
+            Turns out, I have quite a few stories to tell. ✳
+          </span>
+        </div>
+
         <div className="writing-grid">
-          {writing.map((entry) => (
+          {writing.map((entry, index) => (
             <article
               className="writing-card"
               key={entry.name}
@@ -445,6 +538,10 @@ export default function ClassicView({
                   src={entry.image}
                   alt={`${entry.name} cover`}
                 />
+
+                <span className="writing-number">
+                  0{index + 1}
+                </span>
               </div>
 
               <p className="project-meta">
@@ -453,7 +550,13 @@ export default function ClassicView({
 
               <h3>{entry.name}</h3>
 
-              <p>{entry.description}</p>
+              <details className="writing-details">
+                <summary>
+                  READ THE BLURB <span>＋</span>
+                </summary>
+
+                <p>{entry.description}</p>
+              </details>
             </article>
           ))}
         </div>
@@ -472,8 +575,8 @@ export default function ClassicView({
             </h2>
 
             <p>
-              Take a look at my CV for more about my experience
-              and background.
+              A little more about my experience, education,
+              and professional background.
             </p>
           </div>
 
@@ -590,7 +693,7 @@ export default function ClassicView({
             MESSAGE
             <textarea
               name="message"
-              rows={5}
+              rows={4}
               placeholder="Write your message..."
               required
             />

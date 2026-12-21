@@ -5,7 +5,7 @@
   --paper-deep: #e7e0d3;
   --ink: #292820;
   --muted: #777365;
-  --accent: #a45138;
+  --accent: #81738f;
   --line: #c9c1b2;
 
   background: var(--paper);
@@ -521,7 +521,7 @@
 .writing-image img {
   width: 100%;
   aspect-ratio: 3 / 4;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .writing-card h3 {
@@ -827,4 +827,27 @@
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+/* FIX: ENABLE CLASSIC VIEW SCROLLING */
+
+html,
+body,
+#root {
+  min-height: 100%;
+  height: auto;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.classic-page {
+  height: auto !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  position: relative;
+}
+
+.classic-section,
+.classic-hero {
+  overflow: visible !important;
 }
